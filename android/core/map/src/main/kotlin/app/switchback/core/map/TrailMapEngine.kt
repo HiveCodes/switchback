@@ -74,7 +74,8 @@ internal class TrailMapEngine(
     }
 
     fun setStyle(json: String, palette: MapPalette, offline: Boolean) {
-        if (json == styleJson) return
+        // The palette is compared too: overlay-only colours (hard, selected, track) are not in the style JSON.
+        if (json == styleJson && palette == this.palette) return
         styleJson = json
         this.palette = palette
         this.offline = offline
