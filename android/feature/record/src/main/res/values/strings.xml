@@ -1,0 +1,10 @@
+<resources>
+    <string name="record_channel_name">Hike recording</string>
+    <string name="record_channel_description">Shows elapsed time and distance while a hike is being recorded.</string>
+    <string name="record_notification_recording">Recording your hike</string>
+    <string name="record_notification_paused">Hike paused</string>
+    <string name="record_action_pause">Pause</string>
+    <string name="record_action_resume">Resume</string>
+    <string name="record_action_stop">Stop</string>
+    <string name="record_notification_finish">Tap to finish and save your hike</string>
+</resources>
