@@ -9,7 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.switchback.core.data.PreferencesRepository
 import app.switchback.core.data.TrailRepository
@@ -31,10 +34,13 @@ fun MapRoute(
         if (result.values.any { it }) viewModel.onLocateRequested() else viewModel.onLocationPermissionDenied()
     }
 
-    // Listen to the device only while the user wants to see themselves and the screen is shown.
-    LaunchedEffect(state.locationEnabled) {
+    // Listen to the device only while the user wants to see themselves and the app is in the foreground.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(state.locationEnabled, lifecycle) {
         if (!state.locationEnabled) return@LaunchedEffect
-        if (deviceLocation.isEnabled()) deviceLocation.updates().collect(viewModel::onLocation) else viewModel.onLocationOff()
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            if (deviceLocation.isEnabled()) deviceLocation.updates().collect(viewModel::onLocation) else viewModel.onLocationOff()
+        }
     }
 
     MapScreen(
