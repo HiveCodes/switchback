@@ -1,9 +1,19 @@
 <resources>
-    <style name="Theme.Switchback" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Light. Edge-to-edge: transparent bars over the window background; icons are dark on cream. -->
+    <style name="Base.Theme.Switchback" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/pine</item>
+    </style>
+
+    <style name="Theme.Switchback" parent="Base.Theme.Switchback" />
 
     <style name="Theme.Switchback.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#F7F4EC</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.Switchback</item>
     </style>
 </resources>
