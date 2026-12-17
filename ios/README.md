@@ -5,12 +5,15 @@ The project references that file directly (`../data/bundle/trails.json`, in Copy
 
 ## Build
 
-Needs Xcode 15 or newer. The generated `Switchback.xcodeproj` is committed, so you can just open it.
-No signing team is needed for the simulator.
+Needs Xcode 15 or newer and XcodeGen. No signing team is needed for the simulator.
+
+Status: this code has **not been compiled yet** (it was written without access to a Mac), and
+`Switchback.xcodeproj` is not committed yet. Run `xcodegen generate` first, fix any compile errors,
+then commit the generated project.
 
 ```sh
 cd ios
-open Switchback.xcodeproj          # or regenerate it first, see below
+xcodegen generate                  # creates Switchback.xcodeproj
 xcodebuild -project Switchback.xcodeproj -scheme Switchback \
   -destination 'platform=iOS Simulator,name=iPhone 15' build
 xcodebuild -project Switchback.xcodeproj -scheme Switchback \
