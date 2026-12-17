@@ -152,6 +152,18 @@ class WalkSimulatorTest {
         assertEquals(loop.first().lat, loop.last().lat, 1e-9)
         assertTrue(Geo.length(loop) in 800.0..2_500.0)
     }
+
+    @Test
+    fun loopStartsAtTheCentreAndIsNotACircle() {
+        val centre = LatLng(47.0, 8.0)
+        val loop = WalkSimulator.loop(centre)
+        assertEquals(0.0, Geo.haversine(centre.lat, centre.lng, loop.first().lat, loop.first().lng), 0.5)
+        val mid = LatLng(loop.map { it.lat }.average(), loop.map { it.lng }.average())
+        val radii = loop.map { Geo.haversine(mid.lat, mid.lng, it.lat, it.lng) }
+        val mean = radii.average()
+        val spread = kotlin.math.sqrt(radii.map { (it - mean) * (it - mean) }.average()) / mean
+        assertTrue("simulated walk is too round (spread $spread)", spread > 0.25)
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

@@ -90,7 +90,9 @@ class RecordScreenshotTest {
         val hike = sampleHike(trailId = trail.id, name = trail.name)
         val loop = trail.path
         val points = loop.mapIndexed { i, p ->
-            app.switchback.core.model.TrackPoint(p.lat, p.lng, 120.0 + 90 * Math.sin(i / 24.0 * Math.PI) + 6 * Math.sin(i * 1.7), T0 + i * 60_000L, 5f)
+            val t = i.toDouble() / loop.lastIndex
+            val altitude = 120.0 + 90 * Math.sin(t * Math.PI) + 6 * Math.sin(t * 40)
+            app.switchback.core.model.TrackPoint(p.lat, p.lng, altitude, T0 + i * 60_000L * 24 / loop.lastIndex, 5f)
         }
         return SummaryUiState.Content(
             hike = hike.copy(points = points, distanceMeters = 8_460.0, elevationGainMeters = 412.0, movingMillis = 2 * 3_600_000L + 1_230_000L),
