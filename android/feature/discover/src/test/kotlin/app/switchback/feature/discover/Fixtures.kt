@@ -40,6 +40,8 @@ object Fixtures {
         lengthMeters = 11_000.0,
         elevationGainMeters = 900.0,
         trailhead = LatLng(37.70, -122.30),
+        // The path must start at the trailhead; it used to keep summitPush's path, which runs through its summit.
+        path = listOf(LatLng(37.70, -122.30), LatLng(37.71, -122.31)),
         tags = listOf("views", "summit", "coast"),
     )
     val all = PreviewTrails.all + listOf(cedarFalls, ferns, basalt)

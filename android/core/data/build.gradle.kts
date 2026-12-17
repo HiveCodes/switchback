@@ -15,4 +15,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    // Reference implementation, used only to check our S2 cell ids against.
+    testImplementation(libs.s2.geometry)
 }
