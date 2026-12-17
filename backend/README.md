@@ -75,8 +75,8 @@ random points.
 
 ### s2db dependency decision
 
-**The `s2db-engine` crate is not a dependency.** I read `README.md`, `CONTRACT.md` and
-`crates/engine`, and chose the open `s2` crate (Apache-2.0, the same one s2db uses) plus a small
+**The `s2db-engine` crate is not a dependency.** After reading s2db's `README.md`, `CONTRACT.md` and
+`crates/engine`, we chose the open `s2` crate (Apache-2.0, the same one s2db uses) plus a small
 index of my own, because:
 
 - s2db has no licence file, so its code can be neither copied nor assumed reusable; a pinned git
