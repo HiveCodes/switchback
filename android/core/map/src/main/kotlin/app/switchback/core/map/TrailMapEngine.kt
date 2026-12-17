@@ -39,6 +39,10 @@ internal class TrailMapEngine(
     /** Set after the first camera fit, so later ones animate. */
     var hasFitOnce = false
 
+    /** Set when the vector tile source reported in, i.e. OpenFreeMap answered. */
+    private var tilesReachable = false
+    private val tilesWatchdog = Runnable { if (!offline && !tilesReachable) onLoadFailed() }
+
     private var map: MapLibreMap? = null
     private var overlay: TrailMapOverlay? = null
 
@@ -55,6 +59,7 @@ internal class TrailMapEngine(
 
     init {
         mapView.addOnDidFailLoadingMapListener { if (!ready) onLoadFailed() }
+        mapView.addOnSourceChangedListener { id -> if (id == MapStyle.SOURCE) tilesReachable = true }
         mapView.getMapAsync { map ->
             this.map = map
             map.uiSettings.apply {
@@ -150,6 +155,12 @@ internal class TrailMapEngine(
         val palette = palette ?: return
         ready = false
         overlay = null
+        // The online style is built locally, so it loads even when OpenFreeMap is unreachable (a
+        // network that is "connected" but has no route to it). If its tile source never reports
+        // in, give up on it and let the caller switch to the offline style.
+        mapView.removeCallbacks(tilesWatchdog)
+        tilesReachable = false
+        if (!offline) mapView.postDelayed(tilesWatchdog, TILES_TIMEOUT_MS)
         map.setStyle(Style.Builder().fromJson(json)) { style ->
             overlay = TrailMapOverlay(style, palette, density, offline).also {
                 it.setTrails(trails)
@@ -186,6 +197,7 @@ internal class TrailMapEngine(
 
     private companion object {
         const val CAMERA_MS = 700
+        const val TILES_TIMEOUT_MS = 10_000L
         const val FIT_INSET_DP = 48f
         const val TAP_TOLERANCE_DP = 22f
     }

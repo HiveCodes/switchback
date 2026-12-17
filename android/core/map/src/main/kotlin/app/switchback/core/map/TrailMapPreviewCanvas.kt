@@ -50,7 +50,7 @@ fun TrailMapPreviewCanvas(
     Box(modifier) {
         Canvas(Modifier.fillMaxSize()) {
             drawRect(land)
-            val bounds = (cameraTarget(trails, selectedTrailId) ?: GeoBounds.of(track + listOfNotNull(myLocation)))
+            val bounds = (cameraTarget(trails, selectedTrailId, track) ?: GeoBounds.of(listOfNotNull(myLocation)))
                 ?.withMinSpan(GeoBounds.MIN_SPAN_DEGREES) ?: return@Canvas
             // Frame the data inside whatever the overlays leave free, as the real map does.
             val left = contentPadding.calculateLeftPadding(direction).toPx()

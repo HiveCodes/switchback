@@ -45,4 +45,20 @@ class MapGeometryTest {
         assertEquals(cameraTarget(trails, null), cameraTarget(trails, "missing"))
         assertNull(cameraTarget(emptyList(), null))
     }
+
+    @Test
+    fun `with no trails the camera frames the recorded track`() {
+        val track = listOf(LatLng(40.0, -105.0), LatLng(40.02, -105.03), LatLng(40.01, -105.01))
+        assertEquals(
+            GeoBounds(40.0, -105.03, 40.02, -105.0).withMinSpan(GeoBounds.MIN_SPAN_DEGREES),
+            cameraTarget(emptyList(), null, track),
+        )
+        assertNull(cameraTarget(emptyList(), null, emptyList()))
+    }
+
+    @Test
+    fun `trails win over the track when both exist`() {
+        val track = listOf(LatLng(0.0, 0.0), LatLng(1.0, 1.0))
+        assertEquals(cameraTarget(PreviewTrails.all, null), cameraTarget(PreviewTrails.all, null, track))
+    }
 }

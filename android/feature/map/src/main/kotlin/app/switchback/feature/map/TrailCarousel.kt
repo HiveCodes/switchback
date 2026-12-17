@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -117,13 +116,14 @@ internal fun MapTrailCard(
     Surface(
         onClick = onClick,
         modifier = modifier.testTag(cardTag(trail.id)).semantics { this.selected = selected },
-        shape = RoundedCornerShape(22.dp),
-        color = MaterialTheme.colorScheme.surface,
+        shape = SwitchbackTheme.shapes.card,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         shadowElevation = if (selected) 10.dp else 4.dp,
-        border = if (selected) BorderStroke(2.dp, SwitchbackTheme.colors.trailLineSelected) else null,
+        border = if (selected) BorderStroke(2.dp, SwitchbackTheme.colors.trailLineSelected)
+        else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
     ) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TrailArt(trail.id, Modifier.size(84.dp).clip(RoundedCornerShape(14.dp)))
+            TrailArt(trail.id, Modifier.size(84.dp).clip(SwitchbackTheme.shapes.tile))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(trail.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
@@ -151,8 +151,8 @@ internal fun MapTrailCard(
 internal fun NoMatches(hasFilter: Boolean, onClear: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp),
-        shape = RoundedCornerShape(22.dp),
-        color = MaterialTheme.colorScheme.surface,
+        shape = SwitchbackTheme.shapes.card,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
         shadowElevation = 4.dp,
     ) {
         Row(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {

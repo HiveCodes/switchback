@@ -47,8 +47,12 @@ internal data class GeoBounds(val south: Double, val west: Double, val north: Do
     }
 }
 
-/** What the camera should frame: the selected trail if there is one, otherwise all trails. */
-internal fun cameraTarget(trails: List<Trail>, selectedTrailId: String?): GeoBounds? {
+/**
+ * What the camera should frame: the selected trail if there is one, otherwise all trails, and
+ * when there are no trails (a hike that followed none) the recorded [track].
+ */
+internal fun cameraTarget(trails: List<Trail>, selectedTrailId: String?, track: List<LatLng> = emptyList()): GeoBounds? {
     val selected = selectedTrailId?.let { id -> trails.firstOrNull { it.id == id } }
-    return (selected?.let { GeoBounds.of(it) } ?: GeoBounds.of(trails))?.withMinSpan(GeoBounds.MIN_SPAN_DEGREES)
+    val bounds = selected?.let { GeoBounds.of(it) } ?: GeoBounds.of(trails) ?: GeoBounds.of(track)
+    return bounds?.withMinSpan(GeoBounds.MIN_SPAN_DEGREES)
 }

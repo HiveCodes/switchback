@@ -31,6 +31,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import app.switchback.core.designsystem.component.SwitchbackSearchBar
+import app.switchback.core.designsystem.theme.SwitchbackTheme
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
@@ -41,38 +45,17 @@ import app.switchback.core.designsystem.theme.color
 import app.switchback.core.designsystem.theme.label
 import app.switchback.core.model.Difficulty
 
-/** The floating search field. Typing filters the trails on the map and in the carousel live. */
+/** The floating search field, in the design system's look with a shadow so it lifts off the map. */
 @Composable
 internal fun SearchPill(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val focus = LocalFocusManager.current
-    Surface(
-        modifier = modifier.fillMaxWidth().height(52.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 6.dp,
-    ) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
-                if (query.isEmpty()) {
-                    Text("Search trails and places", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                BasicTextField(
-                    value = query,
-                    onValueChange = onQueryChange,
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Search trails" },
-                )
-            }
-            if (query.isNotEmpty()) {
-                IconButton(onClick = { onQueryChange("") }) { Icon(Icons.Filled.Close, contentDescription = "Clear search") }
-            }
-        }
-    }
+    SwitchbackSearchBar(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = "Search trails and places",
+        onSearch = { focus.clearFocus() },
+        modifier = modifier.shadow(6.dp, SwitchbackTheme.shapes.pill),
+    )
 }
 
 /** Easy / Moderate / Hard toggles that limit the lines drawn on the map. */
@@ -85,24 +68,31 @@ internal fun DifficultyChips(selected: Set<Difficulty>, onToggle: (Difficulty) -
     ) {
         items(Difficulty.entries, key = { it.name }) { difficulty ->
             val isSelected = difficulty in selected
-            val dot = difficulty.color()
             val container by animateColorAsState(
-                if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+                if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                 label = "chip",
             )
+            // Same look as SwitchbackFilterChip, but opaque when unselected so it reads over a map,
+            // and with a difficulty-coloured dot that ties the chip to the lines it filters.
             FilterChip(
                 selected = isSelected,
                 onClick = { onToggle(difficulty) },
-                label = { Text(difficulty.label) },
-                leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(dot)) },
+                shape = SwitchbackTheme.shapes.pill,
+                label = { Text(difficulty.label, style = MaterialTheme.typography.labelLarge) },
+                leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(difficulty.color())) },
                 colors = FilterChipDefaults.filterChipColors(
                     containerColor = container,
                     selectedContainerColor = container,
                     labelColor = MaterialTheme.colorScheme.onSurface,
-                    selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),
-                elevation = FilterChipDefaults.filterChipElevation(elevation = 4.dp),
-                border = null,
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = isSelected,
+                    borderColor = MaterialTheme.colorScheme.outlineVariant,
+                    selectedBorderColor = Color.Transparent,
+                ),
+                elevation = FilterChipDefaults.filterChipElevation(elevation = 3.dp),
             )
         }
     }

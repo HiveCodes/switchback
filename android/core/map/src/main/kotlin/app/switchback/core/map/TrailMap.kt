@@ -52,7 +52,8 @@ import org.maplibre.android.geometry.LatLng as MapLatLng
  * @param onTrailClick called with the id of a trail whose line or trailhead was tapped.
  * @param track live GPS track, drawn on top in the recording colour.
  * @param myLocation where to draw the location puck. The caller owns permissions and updates.
- * @param fitToTrails fit the camera to [trails] (or the selected trail) instead of [myLocation];
+ * @param fitToTrails fit the camera to [trails] (or the selected trail, or [track] when there are
+ *   no trails) instead of [myLocation];
  *   when false and [myLocation] is set, the camera follows it.
  * @param interactive false for small embedded maps (trail detail header): disables all gestures.
  * @param contentPadding the part of the map covered by overlays. The camera fits and centres in
@@ -154,14 +155,14 @@ private fun MapLibreTrailMap(
     // Frame the selected trail, or all trails. The very first frame is not animated, and is
     // skipped altogether when a saved camera was restored.
     var restoredCamera by remember { mutableStateOf(savedCamera != null) }
-    LaunchedEffect(canMoveCamera, fitToTrails, trails, selectedTrailId) {
+    LaunchedEffect(canMoveCamera, fitToTrails, trails, selectedTrailId, trails.isEmpty() && track.isNotEmpty()) {
         if (!canMoveCamera || !fitToTrails) return@LaunchedEffect
         if (restoredCamera) {
             restoredCamera = false
             savedCamera?.let(engine::restore)
             return@LaunchedEffect
         }
-        cameraTarget(trails, selectedTrailId)?.let { engine.fit(it, animate = engine.hasFitOnce) }
+        cameraTarget(trails, selectedTrailId, track)?.let { engine.fit(it, animate = engine.hasFitOnce) }
         engine.hasFitOnce = true
     }
 
