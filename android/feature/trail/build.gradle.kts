@@ -6,6 +6,8 @@ plugins {
 
 android { namespace = "app.switchback.feature.trail" }
 
+roborazzi { outputDir.set(file("src/test/screenshots")) }
+
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:data"))
