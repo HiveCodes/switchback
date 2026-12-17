@@ -1,0 +1,31 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+captures/
+.cxx/
+*.apk
+*.aab
+!docs/**
+
+# Secrets and local config (see docs/CONFIG.md)
+secrets.properties
+.env
+
+# iOS
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/build/
+*.xcworkspace/xcuserdata/
+
+# Rust backend
+backend/target/
+
+# Python
+__pycache__/
+.venv/
+
+.DS_Store
