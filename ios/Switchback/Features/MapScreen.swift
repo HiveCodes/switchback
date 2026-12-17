@@ -40,7 +40,8 @@ struct MapScreen: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
-                .padding(Theme.Spacing.m)
+                .padding(.horizontal, Theme.Spacing.m)
+                .padding(.bottom, 40)  // keep the MapLibre logo and attribution button visible
             }
             .animation(.snappy, value: selectedID)
             .overlay(alignment: .top) {

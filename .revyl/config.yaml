@@ -26,14 +26,12 @@ build:
               set -o pipefail &&
               xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback -configuration Debug
               -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
-              -derivedDataPath build build 2>&1 | grep -E 'error:|warning:|BUILD' | grep -v 'appintentsmetadataprocessor' | sort -u
-          - name: Show resolved Swift packages
-            run: cat ios/Switchback.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+              -derivedDataPath build -disableAutomaticPackageResolution build 2>&1 | grep -E 'error:|warning:|BUILD' | grep -v 'appintentsmetadataprocessor' | sort -u
           - name: Test app
             run: >-
               set -o pipefail &&
               SIM=$(xcrun simctl list devices available | grep -E '^ +iPhone' | head -1 | sed -E 's/^ +(.*) \(([0-9A-F-]+)\).*/\2/') &&
               echo "simulator $SIM" &&
               xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback
-              -destination "id=$SIM" -derivedDataPath build/test test 2>&1 | grep -E 'error:|warning:|Test Suite|Test Case|Executed|TEST' | tail -80
+              -destination "id=$SIM" -derivedDataPath build/test -disableAutomaticPackageResolution test 2>&1 | grep -E 'error:|warning:|Test Suite|Test Case|Executed|TEST' | tail -80
         output_path: build/Build/Products/Debug-iphonesimulator/Switchback.app

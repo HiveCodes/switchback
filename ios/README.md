@@ -3,34 +3,40 @@
 SwiftUI app (iOS 17+) reading the same bundled dataset as the Android app: `data/bundle/trails.json`.
 The project references that file directly (`../data/bundle/trails.json`, in Copy Bundle Resources); there is no second copy.
 
-## Verification status
+## Build and test
 
-| Part | Status |
-| --- | --- |
-| `SwitchbackKit` package (models, dataset decoding, search, filters, geometry, formatting, track processing) | **Verified on Linux**: `swift build` and `swift test` pass (21 tests, 0 failures, Swift 6.0.3), including decoding and validating the real `data/bundle/trails.json`. |
-| App target (SwiftUI views, MapLibre map, Charts, CoreLocation recorder) | **Not verified.** Written without access to a Mac; never compiled. |
-| Xcode project, simulator run, screenshots | **Not done.** `Switchback.xcodeproj` is not committed yet. The hosted-Mac service (Revyl) refused the org's key (`api_key_valid=false`, computers "unauthenticated"). |
-
-## Build
-
-Needs Xcode 15 or newer and XcodeGen. No signing team is needed for the simulator.
+Needs Xcode 16 or newer (built and tested with Xcode 26.5). No signing team and no API keys are needed for the simulator.
+`Switchback.xcodeproj` is committed and generated from `project.yml` with XcodeGen; after editing `project.yml`, run
+`xcodegen generate` and commit the result. MapLibre is pinned by `Package.resolved` inside the project.
 
 ```sh
 # Platform-independent core, runs anywhere Swift runs (macOS or Linux):
 cd ios/SwitchbackKit && swift test
 
-# The app:
-cd ios
-xcodegen generate                  # creates Switchback.xcodeproj; commit it once it builds
-xcodebuild -project Switchback.xcodeproj -scheme Switchback \
-  -destination 'platform=iOS Simulator,name=iPhone 15' build
-xcodebuild -project Switchback.xcodeproj -scheme Switchback \
-  -destination 'platform=iOS Simulator,name=iPhone 15' test
+# The app (pick any available simulator):
+xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback \
+  -destination 'platform=iOS Simulator,name=iPhone 17' build
+xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback \
+  -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
+
+### Revyl cloud build (no Mac needed)
+
+`.revyl/config.yaml` at the repo root is a Revyl remote-build recipe: it checks the committed project still matches
+`project.yml`, runs `swift test` for SwitchbackKit, builds the simulator app, runs the app tests on a simulator, and
+uploads `Switchback.app`.
+
+```sh
+revyl build --remote --platform ios --profile development
+revyl device start --platform ios --build-version-id <version id>
+```
+
+Debug builds accept `-SwitchbackAppearance dark` (or `light`) as a launch argument to force an appearance.
 
 ## Layout
 
 ```
+Switchback.xcodeproj   Generated from project.yml by XcodeGen (committed)
 project.yml            XcodeGen spec (bundle id app.switchback.ios, iOS 17, SwitchbackKit + MapLibre via SwiftPM)
 SwitchbackKit/         Local Swift package, Foundation only (no SwiftUI, CoreLocation, MapLibre or Charts)
   Sources/             Codable models mirroring data/SCHEMA.md, dataset loading, TrailSearch (search, filters,
@@ -46,7 +52,7 @@ SwitchbackTests        App-level tests (bundled dataset in the app bundle, saved
 
 ## Notes
 
-- Map: MapLibre Native with keyless OpenFreeMap tiles (`https://tiles.openfreemap.org/styles/liberty`). Trail lines are coloured by difficulty; tap one to select it. Attribution is shown on the map. The Map tab needs network access for tiles.
+- Map: MapLibre Native with keyless OpenFreeMap tiles (`liberty` style in light mode, `dark` in dark mode). The dataset spans several regions on different continents, so the map frames one region at a time (nearest to the user when location is allowed, otherwise the first); a menu switches region. Trail lines are coloured by difficulty; tap one to select it. Attribution is shown on the map. The Map tab needs network access for tiles.
 - Photo placeholder: `ContourArt` draws deterministic topographic contours per trail id with SwiftUI `Canvas`.
 - Recording uses CoreLocation while the app is open (when-in-use permission only). Debug builds show a "Simulate walk" button on the Record tab that replays a path without GPS.
 - Saved trails live in `UserDefaults`; recorded hikes in `Documents/hikes.json`.
