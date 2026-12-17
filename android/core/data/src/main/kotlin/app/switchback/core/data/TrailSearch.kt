@@ -11,33 +11,54 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** Filtering and sorting of trails. Pure, so it is unit tested without Android. */
+/**
+ * Filtering and sorting of trails. Pure, so it is unit tested without Android.
+ *
+ * With [TrailFilter.near] set, a trail's distance is measured to the closest point of its line (see
+ * [TrailGeometry.distanceToTrail]). When a radius is also given and a [TrailSpatialIndex] over the
+ * same list is passed in, the index narrows the trails first; without one every trail is measured.
+ * Both paths return the same results.
+ *
+ * [TrailSort.RELEVANCE] ranks text matches with [TextRelevance] (name prefix, name word, region,
+ * tag), then by distance when [TrailFilter.near] is set, then by name.
+ */
 object TrailSearch {
-    fun run(trails: List<Trail>, filter: TrailFilter): List<TrailResult> {
-        val q = filter.query.trim().lowercase()
-        val results = trails.asSequence()
-            .filter { q.isEmpty() || q in it.name.lowercase() || q in it.region.lowercase() || it.tags.any { t -> q in t } }
-            .filter { filter.difficulties.isEmpty() || it.difficulty in filter.difficulties }
-            .filter { filter.routeTypes.isEmpty() || it.routeType in filter.routeTypes }
-            .filter { filter.minLengthMeters.let { m -> m == null || it.lengthMeters >= m } }
-            .filter { filter.maxLengthMeters.let { m -> m == null || it.lengthMeters <= m } }
-            .filter { filter.maxElevationGainMeters.let { m -> m == null || it.elevationGainMeters <= m } }
-            .filter { filter.tags.isEmpty() || it.tags.containsAll(filter.tags) }
-            .map { TrailResult(it, filter.near?.let { c -> distanceMeters(c, it.trailhead) }) }
-            .filter { r ->
-                val radius = filter.radiusMeters
-                val d = r.distanceMeters
-                radius == null || d == null || d <= radius
-            }
+    fun run(trails: List<Trail>, filter: TrailFilter, index: TrailSpatialIndex? = null): List<TrailResult> {
+        val tokens = TextRelevance.tokens(filter.query)
+        val distances = distancesNear(trails, filter, index)
+        val scored = trails.indices.asSequence()
+            .filter { distances == null || it in distances }
+            .map { trails[it] to it }
+            .filter { (t, _) -> filter.difficulties.isEmpty() || t.difficulty in filter.difficulties }
+            .filter { (t, _) -> filter.routeTypes.isEmpty() || t.routeType in filter.routeTypes }
+            .filter { (t, _) -> filter.minLengthMeters.let { m -> m == null || t.lengthMeters >= m } }
+            .filter { (t, _) -> filter.maxLengthMeters.let { m -> m == null || t.lengthMeters <= m } }
+            .filter { (t, _) -> filter.maxElevationGainMeters.let { m -> m == null || t.elevationGainMeters <= m } }
+            .filter { (t, _) -> filter.tags.isEmpty() || t.tags.containsAll(filter.tags) }
+            .mapNotNull { (t, i) -> TextRelevance.score(t, tokens)?.let { Scored(TrailResult(t, distances?.get(i)), it) } }
             .toList()
-        return when (filter.sort) {
-            TrailSort.RELEVANCE, TrailSort.DISTANCE ->
-                if (filter.near != null) results.sortedBy { it.distanceMeters } else results.sortedBy { it.trail.name }
-            TrailSort.LENGTH -> results.sortedBy { it.trail.lengthMeters }
-            TrailSort.ELEVATION_GAIN -> results.sortedBy { it.trail.elevationGainMeters }
-            TrailSort.NAME -> results.sortedBy { it.trail.name }
+        val byName = compareBy<Scored> { it.result.trail.name }
+        val byDistance = compareBy<Scored, Double?>(nullsLast()) { it.result.distanceMeters }
+        val order: Comparator<Scored> = when (filter.sort) {
+            TrailSort.RELEVANCE -> compareByDescending<Scored> { it.score }.then(byDistance).then(byName)
+            TrailSort.DISTANCE -> byDistance.then(byName)
+            TrailSort.LENGTH -> compareBy<Scored> { it.result.trail.lengthMeters }.then(byName)
+            TrailSort.ELEVATION_GAIN -> compareBy<Scored> { it.result.trail.elevationGainMeters }.then(byName)
+            TrailSort.NAME -> byName
         }
+        return scored.sortedWith(order).map { it.result }
     }
+
+    /** Trail index to distance for every trail within the radius, or null when the filter has no [TrailFilter.near]. */
+    private fun distancesNear(trails: List<Trail>, filter: TrailFilter, index: TrailSpatialIndex?): Map<Int, Double>? {
+        val center = filter.near ?: return null
+        val radius = filter.radiusMeters
+        if (radius != null && index != null) return index.nearby(center, radius).associate { it.trailIndex to it.distanceMeters }
+        return trails.indices.associateWith { TrailGeometry.distanceToTrail(center, trails[it]) }
+            .filterValues { radius == null || it <= radius }
+    }
+
+    private class Scored(val result: TrailResult, val score: Int)
 
     /** Great-circle distance in metres (haversine). */
     fun distanceMeters(a: LatLng, b: LatLng): Double {

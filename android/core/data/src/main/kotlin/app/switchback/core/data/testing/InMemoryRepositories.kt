@@ -5,6 +5,9 @@ import app.switchback.core.data.PreferencesRepository
 import app.switchback.core.data.SavedTrailsRepository
 import app.switchback.core.data.TrailRepository
 import app.switchback.core.data.TrailSearch
+import app.switchback.core.data.TrailSpatialIndex
+import app.switchback.core.data.boundingBox
+import app.switchback.core.model.LatLng
 import app.switchback.core.model.RecordedHike
 import app.switchback.core.model.ThemeMode
 import app.switchback.core.model.Trail
@@ -21,7 +24,9 @@ class InMemoryTrailRepository(private val all: List<Trail> = PreviewTrails.all) 
     override suspend fun attribution() = "Preview data"
     override suspend fun trails() = all
     override suspend fun trail(id: String) = all.firstOrNull { it.id == id }
-    override suspend fun search(filter: TrailFilter) = TrailSearch.run(all, filter)
+    private val index by lazy { TrailSpatialIndex(all) }
+    override suspend fun search(filter: TrailFilter) = TrailSearch.run(all, filter, index)
+    override suspend fun trailsInBounds(sw: LatLng, ne: LatLng) = all.filter { it.boundingBox().overlaps(sw, ne) }
 }
 
 class InMemorySavedTrailsRepository(initial: Set<String> = emptySet()) : SavedTrailsRepository {

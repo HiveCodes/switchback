@@ -1,5 +1,6 @@
 package app.switchback.core.data
 
+import app.switchback.core.model.LatLng
 import app.switchback.core.model.RecordedHike
 import app.switchback.core.model.ThemeMode
 import app.switchback.core.model.Trail
@@ -16,6 +17,14 @@ interface TrailRepository {
     suspend fun trails(): List<Trail>
     suspend fun trail(id: String): Trail?
     suspend fun search(filter: TrailFilter): List<TrailResult>
+
+    /**
+     * Trails whose bounding box overlaps the box from [sw] (south-west corner) to [ne]
+     * (north-east corner), for showing the trails in a map viewport. Boxes crossing the
+     * antimeridian are not supported.
+     */
+    suspend fun trailsInBounds(sw: LatLng, ne: LatLng): List<Trail> =
+        trails().filter { it.boundingBox().overlaps(sw, ne) }
 }
 
 interface SavedTrailsRepository {
