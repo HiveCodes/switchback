@@ -17,7 +17,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.switchback.core.data.PreferencesRepository
 import app.switchback.core.data.TrailRepository
 
-/** Map tab: every trail on a full-screen map, with a carousel of preview cards along the bottom. */
+/** Map tab: one region's trails on a full-screen map, with a carousel of preview cards along the bottom. */
 @Composable
 fun MapRoute(
     trails: TrailRepository,
@@ -25,10 +25,11 @@ fun MapRoute(
     onTrailClick: (trailId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val viewModel = viewModel { MapViewModel(trails, preferences) }
-    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val deviceLocation = remember(context) { DeviceLocation(context) }
+    // A fix the device already has picks the starting region; we never prompt just for that.
+    val viewModel = viewModel { MapViewModel(trails, preferences, knownLocation = deviceLocation.lastKnown()) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     val requestPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         if (result.values.any { it }) viewModel.onLocateRequested() else viewModel.onLocationPermissionDenied()
@@ -49,6 +50,7 @@ fun MapRoute(
             onQueryChange = viewModel::onQueryChange,
             onToggleDifficulty = viewModel::onToggleDifficulty,
             onClearFilters = viewModel::onClearFilters,
+            onSelectRegion = viewModel::onSelectRegion,
             onSelectTrail = viewModel::onSelectTrail,
             onOpenTrail = onTrailClick,
             onLocate = {

@@ -48,6 +48,8 @@ data class MapCallbacks(
     val onQueryChange: (String) -> Unit = {},
     val onToggleDifficulty: (Difficulty) -> Unit = {},
     val onClearFilters: () -> Unit = {},
+    /** Show another region's trails. */
+    val onSelectRegion: (String) -> Unit = {},
     /** Select a trail (null clears the selection). Selecting flies the map to it. */
     val onSelectTrail: (String?) -> Unit = {},
     /** Open a trail's detail screen. */
@@ -57,7 +59,7 @@ data class MapCallbacks(
 )
 
 /**
- * The Map tab's content: a full-bleed map under floating search and filter controls, a "my
+ * The Map tab's content: a full-bleed map of one region under floating search, region and filter controls, a "my
  * location" button, and a carousel of trail cards. Stateless so it can be previewed and tested.
  */
 @Composable
@@ -102,7 +104,9 @@ fun MapScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             SearchPill(state.query, callbacks.onQueryChange, Modifier.padding(horizontal = 16.dp))
-            DifficultyChips(state.difficulties, callbacks.onToggleDifficulty)
+            DifficultyChips(state.difficulties, callbacks.onToggleDifficulty) {
+                RegionChip(state.regions, state.region, callbacks.onSelectRegion)
+            }
         }
 
         Column(
@@ -162,14 +166,14 @@ private fun CarouselArea(state: MapUiState, callbacks: MapCallbacks) {
             enter = fadeIn() + slideInVertically { it / 2 },
             exit = fadeOut() + slideOutVertically { it / 2 },
         ) {
-            TrailCarousel(state.trails, state.selectedTrailId, state.units, callbacks.onSelectTrail, callbacks.onOpenTrail)
+            TrailCarousel(state.trails, state.distances, state.selectedTrailId, state.units, callbacks.onSelectTrail, callbacks.onOpenTrail)
         }
         AnimatedVisibility(
             visible = state.trails.isEmpty() && !state.isLoading,
             enter = fadeIn() + slideInVertically { it / 2 },
             exit = fadeOut(),
         ) {
-            NoMatches(state.hasActiveFilter, callbacks.onClearFilters)
+            NoMatches(state.hasActiveFilter, state.matchesElsewhere, callbacks.onClearFilters, callbacks.onSelectRegion)
         }
     }
 }
