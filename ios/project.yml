@@ -1,0 +1,73 @@
+name: Switchback
+options:
+  bundleIdPrefix: app.switchback
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  SwitchbackKit:
+    path: SwitchbackKit
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    from: 6.0.0
+targets:
+  Switchback:
+    type: application
+    platform: iOS
+    sources:
+      - path: Switchback
+      # The one dataset both apps ship. A file reference, not a copy.
+      - path: ../data/bundle/trails.json
+        group: Data
+        buildPhase: resources
+    dependencies:
+      - package: SwitchbackKit
+      - package: MapLibre
+        product: MapLibre
+    info:
+      path: Switchback/Info.plist
+      properties:
+        CFBundleDisplayName: Switchback
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: Switchback uses your location to show trails near you and to record your hikes while the app is open.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.switchback.ios
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_PREVIEWS: "YES"
+  SwitchbackTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SwitchbackTests
+    dependencies:
+      - target: Switchback
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.switchback.ios.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        CODE_SIGN_IDENTITY: "-"
+schemes:
+  Switchback:
+    build:
+      targets:
+        Switchback: all
+    test:
+      targets:
+        - SwitchbackTests
+    run:
+      config: Debug

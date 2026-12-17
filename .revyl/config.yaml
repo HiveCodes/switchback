@@ -1,0 +1,37 @@
+project:
+  id: 7749fa3f-4458-4f2d-ad04-d266e1134e8b
+# Revyl cloud build recipe for the iOS app (simulator .app). No secrets: the app needs no keys.
+# Run from the repo root: revyl build --remote --platform ios
+build:
+  framework: ios
+  profiles:
+    development:
+      ios:
+        app_id: "c990b8ba-5f55-42d1-9892-7f50a6553381"
+        image: ios-macos-26-xcode-26.5
+        timeout_seconds: 3600
+        build_commands:
+          - name: Check the committed Xcode project matches project.yml
+            run: >-
+              cd ios && cp -R Switchback.xcodeproj /tmp/committed.xcodeproj && cp Switchback/Info.plist /tmp/committed-Info.plist &&
+              xcodegen generate &&
+              diff -u /tmp/committed.xcodeproj/project.pbxproj Switchback.xcodeproj/project.pbxproj &&
+              diff -ru /tmp/committed.xcodeproj/xcshareddata Switchback.xcodeproj/xcshareddata &&
+              diff -u /tmp/committed-Info.plist Switchback/Info.plist &&
+              echo "Xcode project is up to date"
+          - name: Test SwitchbackKit
+            run: cd ios/SwitchbackKit && swift test
+          - name: Build app
+            run: >-
+              set -o pipefail &&
+              xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback -configuration Debug
+              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+              -derivedDataPath build -disableAutomaticPackageResolution build 2>&1 | grep -E 'error:|warning:|BUILD' | grep -v 'appintentsmetadataprocessor' | sort -u
+          - name: Test app
+            run: >-
+              set -o pipefail &&
+              SIM=$(xcrun simctl list devices available | grep -E '^ +iPhone' | head -1 | sed -E 's/^ +(.*) \(([0-9A-F-]+)\).*/\2/') &&
+              echo "simulator $SIM" &&
+              xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback
+              -destination "id=$SIM" -derivedDataPath build/test -disableAutomaticPackageResolution test 2>&1 | grep -E 'error:|warning:|Test Suite|Test Case|Executed|TEST' | tail -80
+        output_path: build/Build/Products/Debug-iphonesimulator/Switchback.app
