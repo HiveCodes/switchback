@@ -41,7 +41,7 @@ Run these from `android/`:
 ./gradlew assembleDebug testDebugUnitTest verifyRoborazziDebug lintDebug
 ```
 
-CI runs the same checks on every PR.
+CI runs the same checks once the workflow is enabled (see [CI](#ci)).
 
 ## Screenshot tests
 
