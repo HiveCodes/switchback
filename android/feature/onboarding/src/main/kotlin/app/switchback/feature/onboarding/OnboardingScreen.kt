@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -185,7 +186,7 @@ private fun Illustration(page: OnboardingPage) {
         OnboardingPage.Discover -> Box(Modifier.widthIn(max = 360.dp).padding(horizontal = 4.dp)) {
             TrailCard(
                 PreviewTrails.summitPush, Units.METRIC, saved = false, onClick = {}, onToggleSaved = {},
-                modifier = Modifier.padding(top = 36.dp).rotate(4f).scale(0.92f),
+                modifier = Modifier.offset(x = 16.dp, y = (-34).dp).rotate(5f).scale(0.94f),
             )
             TrailCard(
                 PreviewTrails.ridgeLoop, Units.METRIC, saved = true, onClick = {}, onToggleSaved = {},

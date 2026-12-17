@@ -279,7 +279,7 @@ fun ElevationChart(
         val maxE = samples.maxOf { it.elevationMeters }.coerceAtLeast(minE + 1)
         val active = scrubFraction ?: highlightFraction
         val topPad = 26.dp
-        val bottomPad = 10.dp
+        val bottomPad = 24.dp
 
         BoxWithConstraints(
             Modifier
@@ -364,7 +364,7 @@ fun ElevationChart(
                 "↓ " + Format.elevation(minE, units),
                 style = SwitchbackTheme.stats.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 14.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(bottom = 4.dp),
             )
             if (scrubFraction != null && active != null) {
                 val s = interpolate(samples, active)
