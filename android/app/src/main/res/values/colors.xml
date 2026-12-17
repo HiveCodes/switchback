@@ -1,0 +1,9 @@
+<resources>
+    <!-- Brand palette, see docs/brand.md. The Compose theme mirrors these. -->
+    <color name="pine">#1F4D3A</color>
+    <color name="ember">#E8743B</color>
+    <color name="sandstone">#F6F1E7</color>
+    <color name="granite">#1B1F1D</color>
+    <color name="window_background">#F6F1E7</color>
+    <color name="splash_background">#F6F1E7</color>
+</resources>

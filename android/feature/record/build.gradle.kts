@@ -4,12 +4,21 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-android { namespace = "app.switchback.feature.record" }
+android {
+    namespace = "app.switchback.feature.record"
+    // BuildConfig.DEBUG gates the "Simulate walk" demo option.
+    buildFeatures { buildConfig = true }
+}
+
+roborazzi { outputDir.set(file("src/test/screenshots")) }
 
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:data"))
     implementation(project(":core:map"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.service)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 

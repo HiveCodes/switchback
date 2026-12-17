@@ -1,5 +1,9 @@
 package app.switchback
 
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmarks
@@ -17,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -64,13 +69,7 @@ fun SwitchbackApp(data: DataContainer, showOnboarding: Boolean) {
                     Tab.entries.forEach { tab ->
                         NavigationBarItem(
                             selected = tab == currentTab,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { nav.navigateToTab(tab.route) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(tab.label) },
                         )
@@ -83,6 +82,9 @@ fun SwitchbackApp(data: DataContainer, showOnboarding: Boolean) {
             navController = nav,
             startDestination = if (showOnboarding) OnboardingDest else DiscoverDest,
             modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+            // Tabs cross-fade; pushed screens (trail, hike, settings) slide in from the side.
+            enterTransition = { fadeIn(tween(220)) },
+            exitTransition = { fadeOut(tween(180)) },
         ) {
             composable<OnboardingDest> {
                 OnboardingRoute(data.preferences, onFinished = {
@@ -111,9 +113,14 @@ fun SwitchbackApp(data: DataContainer, showOnboarding: Boolean) {
                     data.trails, data.saved, data.hikes, data.preferences,
                     onTrailClick = { nav.navigate(TrailDest(it)) },
                     onHikeClick = { nav.navigate(HikeDest(it)) },
+                    onExploreClick = { nav.navigateToTab(DiscoverDest) },
+                    onRecordClick = { nav.navigateToTab(RecordDest()) },
                 )
             }
-            composable<TrailDest> { backStack ->
+            composable<TrailDest>(
+                enterTransition = { slideIntoContainer(SlideDirection.Start, tween(300)) + fadeIn(tween(300)) },
+                popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(250)) + fadeOut(tween(250)) },
+            ) { backStack ->
                 TrailDetailRoute(
                     trailId = backStack.toRoute<TrailDest>().trailId,
                     trails = data.trails, saved = data.saved, preferences = data.preferences,
@@ -126,16 +133,29 @@ fun SwitchbackApp(data: DataContainer, showOnboarding: Boolean) {
                     },
                 )
             }
-            composable<HikeDest> { backStack ->
+            composable<HikeDest>(
+                enterTransition = { slideIntoContainer(SlideDirection.Start, tween(300)) + fadeIn(tween(300)) },
+                popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(250)) + fadeOut(tween(250)) },
+            ) { backStack ->
                 HikeSummaryRoute(
                     hikeId = backStack.toRoute<HikeDest>().hikeId,
                     hikes = data.hikes, trails = data.trails, preferences = data.preferences,
                     onBack = { nav.popBackStack() },
                 )
             }
-            composable<SettingsDest> {
+            composable<SettingsDest>(
+                enterTransition = { slideIntoContainer(SlideDirection.Start, tween(300)) + fadeIn(tween(300)) },
+                popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(250)) + fadeOut(tween(250)) },
+            ) {
                 SettingsRoute(data.preferences, data.trails, onBack = { nav.popBackStack() })
             }
         }
     }
+}
+
+/** Switches to a bottom-bar tab, keeping each tab's own back stack and scroll state. */
+private fun NavHostController.navigateToTab(route: Any) = navigate(route) {
+    popUpTo(graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
 }

@@ -33,3 +33,7 @@ The Kotlin types in `android/core/model/.../Trail.kt` and the Swift types in `io
 
 Rules: unknown fields are ignored by both apps, so adding a field is safe; renaming or removing
 one needs both apps changed in the same pull request.
+
+Conventions of the generated dataset (see `tools/dataset/README.md`): `path` starts at the trailhead, and
+for `out_and_back` trails it is the full round trip, so `lengthMeters`, `elevationGainMeters` and
+`elevationProfile` cover the round trip too. `elevationProfile` ends at `lengthMeters`.

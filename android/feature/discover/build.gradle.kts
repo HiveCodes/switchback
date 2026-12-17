@@ -6,10 +6,13 @@ plugins {
 
 android { namespace = "app.switchback.feature.discover" }
 
+roborazzi { outputDir.set(file("src/test/screenshots")) }
+
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:data"))
     implementation(project(":core:map"))
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
