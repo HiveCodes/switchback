@@ -21,6 +21,12 @@ No accounts, no API keys.
   <img src="docs/screenshots/android-onboarding.png" width="200" alt="Onboarding">
   <img src="docs/screenshots/android-explore-dark.png" width="200" alt="Explore in dark mode">
   <img src="docs/screenshots/android-trail-detail-dark.png" width="200" alt="Trail detail in dark mode">
+  <img src="docs/screenshots/map-overview-light.png" width="200" alt="Map tab framing the Marin and Bay Area trails, with the region picker">
+</p>
+<p>
+  <img src="docs/screenshots/map-selected-light.png" width="200" alt="Map with Dipsea Race route selected">
+  <img src="docs/screenshots/map-selected-dark.png" width="200" alt="Map with a selected trail in dark mode">
+  <img src="docs/screenshots/map-offline-fallback.png" width="200" alt="Map offline fallback in airplane mode">
 </p>
 
 **iOS**
@@ -41,8 +47,8 @@ Android screenshots are from a Pixel 8 emulator (API 35); iOS from an iPhone sim
   name, place or tag, and filter by difficulty, length and route type.
 - **Trail detail:** the route on a real map, length, climb, estimated time, high and low points,
   and the elevation profile.
-- **Map:** every trail drawn on an OpenStreetMap base map, in light and dark styles, with a
-  plain fallback when you are offline.
+- **Map:** trails drawn on an OpenStreetMap base map, one region at a time (the one nearest you
+  first), in light and dark styles, with a plain fallback when you are offline.
 - **Record:** GPS recording in a foreground service, with live time, distance, climb and pace.
   Follow a trail or head out on your own, then save the hike with its track and profile.
 - **Saved and History:** bookmarked trails and every hike you've recorded.
