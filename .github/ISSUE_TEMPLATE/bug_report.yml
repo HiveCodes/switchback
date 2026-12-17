@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Switchback does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please do not include personal information,
+        such as your exact location or a hike's GPS track, unless you are happy to share it publicly.
+        For security issues, use the private advisory link in SECURITY.md instead.
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      description: For example, Pixel 8, Android 16
+      placeholder: "Device model, Android version"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown in Settings, or the versionName in android/app/build.gradle.kts for a local build
+      placeholder: "0.1.0 (debug build from commit abc1234)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps that shows the problem
+      placeholder: |
+        1. Open the app
+        2. Tap ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead, including any error message
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag and drop images here. Screenshots of a screen in light and dark mode help when the problem is visual.
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Optional. Other details that might help.

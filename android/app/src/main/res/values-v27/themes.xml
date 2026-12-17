@@ -1,0 +1,6 @@
+<resources>
+    <!-- API 27+: dark navigation bar icons on the light window. -->
+    <style name="Theme.Switchback" parent="Base.Theme.Switchback">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

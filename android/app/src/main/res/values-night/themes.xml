@@ -1,9 +1,13 @@
 <resources>
-    <style name="Theme.Switchback" parent="android:Theme.Material.NoActionBar" />
-
-    <style name="Theme.Switchback.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#111512</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
-        <item name="postSplashScreenTheme">@style/Theme.Switchback</item>
+    <!-- Dark: near-black green window, light bar icons. -->
+    <style name="Base.Theme.Switchback" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#8FCBA6</item>
     </style>
+
+    <style name="Theme.Switchback" parent="Base.Theme.Switchback" />
 </resources>
