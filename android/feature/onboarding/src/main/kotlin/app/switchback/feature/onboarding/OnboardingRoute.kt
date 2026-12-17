@@ -1,12 +1,12 @@
 package app.switchback.feature.onboarding
 
+import android.Manifest
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.switchback.core.data.PreferencesRepository
 import kotlinx.coroutines.launch
@@ -19,9 +19,27 @@ fun OnboardingRoute(
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Button(onClick = { scope.launch { preferences.setOnboardingComplete(true); onFinished() } }) {
-            Text("Get started")
+    val pager = rememberPagerState { OnboardingPages.size }
+    fun finish() {
+        scope.launch {
+            preferences.setOnboardingComplete(true)
+            onFinished()
         }
     }
+    // Whatever the user answers, they are done: the app works without location.
+    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { finish() }
+
+    BackHandler(enabled = pager.currentPage > 0) {
+        scope.launch { pager.animateScrollToPage(pager.currentPage - 1) }
+    }
+    OnboardingScreen(
+        pagerState = pager,
+        onSkip = ::finish,
+        onNext = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
+        onAllowLocation = {
+            permissions.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        },
+        onNotNow = ::finish,
+        modifier = modifier,
+    )
 }
