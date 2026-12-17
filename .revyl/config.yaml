@@ -1,0 +1,29 @@
+# Revyl cloud build recipe for the iOS app (simulator .app). No secrets: the app needs no keys.
+# Run from the repo root: revyl build --remote --platform ios
+build:
+  framework: ios
+  profiles:
+    development:
+      ios:
+        app_id: "c990b8ba-5f55-42d1-9892-7f50a6553381"
+        image: ios-macos-26-xcode-26.5
+        timeout_seconds: 3600
+        build_commands:
+          - name: Generate Xcode project
+            run: cd ios && xcodegen generate && git status --short -- Switchback.xcodeproj
+          - name: Test SwitchbackKit
+            run: cd ios/SwitchbackKit && swift test
+          - name: Build app
+            run: >-
+              set -o pipefail &&
+              xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback -configuration Debug
+              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+              -derivedDataPath build build 2>&1 | grep -E 'error:|warning:|BUILD' | grep -v 'appintentsmetadataprocessor' | sort -u
+          - name: Test app
+            run: >-
+              set -o pipefail &&
+              SIM=$(xcrun simctl list devices available | grep -E '^ +iPhone' | head -1 | sed -E 's/^ +(.*) \(([0-9A-F-]+)\).*/\2/') &&
+              echo "simulator $SIM" &&
+              xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback
+              -destination "id=$SIM" -derivedDataPath build/test test 2>&1 | grep -E 'error:|warning:|Test Suite|Test Case|Executed|TEST' | tail -80
+        output_path: build/Build/Products/Debug-iphonesimulator/Switchback.app
