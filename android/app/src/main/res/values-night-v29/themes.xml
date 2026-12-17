@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Switchback" parent="Base.Theme.Switchback">
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <!-- API 29+: gesture navigation draws no scrim, so the app shows edge to edge. -->
+    <style name="Theme.Switchback" parent="Base.Theme.Switchback">
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>
