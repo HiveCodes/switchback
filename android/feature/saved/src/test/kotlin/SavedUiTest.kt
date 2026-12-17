@@ -27,6 +27,7 @@ class SavedUiTest {
     private val saved = InMemorySavedTrailsRepository(setOf(PreviewTrails.lakeWalk.id))
     private val hikes = InMemoryHikeRepository(listOf(hike("h1", millis(2026, 12, 14), "Ridge day")))
     private var openedHike: String? = null
+    private var exploreClicks = 0
 
     private fun show() = rule.setContent {
         SwitchbackTheme(darkTheme = false) {
@@ -37,6 +38,7 @@ class SavedUiTest {
                 preferences = InMemoryPreferencesRepository(),
                 onTrailClick = {},
                 onHikeClick = { openedHike = it },
+                onExploreClick = { exploreClicks++ },
             )
         }
     }
@@ -59,5 +61,25 @@ class SavedUiTest {
         rule.onNodeWithTag("tab_History").performClick()
         rule.onNodeWithText("Ridge day").assertIsDisplayed().performClick()
         assertEquals("h1", openedHike)
+    }
+
+    @Test
+    fun emptySavedTabOffersExplore() {
+        val empty = InMemorySavedTrailsRepository()
+        rule.setContent {
+            SwitchbackTheme(darkTheme = false) {
+                SavedRoute(
+                    trails = InMemoryTrailRepository(),
+                    saved = empty,
+                    hikes = hikes,
+                    preferences = InMemoryPreferencesRepository(),
+                    onTrailClick = {},
+                    onHikeClick = {},
+                    onExploreClick = { exploreClicks++ },
+                )
+            }
+        }
+        rule.onNodeWithText("Explore trails").assertIsDisplayed().performClick()
+        assertEquals(1, exploreClicks)
     }
 }

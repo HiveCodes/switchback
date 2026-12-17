@@ -65,5 +65,5 @@ class SavedScreenshotTest {
     }
 
     @Composable
-    private fun Screen(state: SavedUiState, tab: SavedTab) = SavedScreen(state, tab, SavedCallbacks())
+    private fun Screen(state: SavedUiState, tab: SavedTab) = SavedScreen(state, tab, SavedCallbacks(onExploreClick = {}, onRecordClick = {}))
 }

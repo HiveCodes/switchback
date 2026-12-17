@@ -29,6 +29,8 @@ fun SavedRoute(
     onTrailClick: (trailId: String) -> Unit,
     onHikeClick: (hikeId: String) -> Unit,
     modifier: Modifier = Modifier,
+    onExploreClick: (() -> Unit)? = null,
+    onRecordClick: (() -> Unit)? = null,
 ) {
     val viewModel: SavedViewModel = viewModel { SavedViewModel(trails, saved, hikes, preferences) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -45,6 +47,8 @@ fun SavedRoute(
             onTabChange = { tabName = it.name },
             onTrailClick = onTrailClick,
             onHikeClick = onHikeClick,
+            onExploreClick = onExploreClick,
+            onRecordClick = onRecordClick,
             onUnsave = { trailId ->
                 val name = state.savedTrails.firstOrNull { it.id == trailId }?.name ?: "Trail"
                 viewModel.setSaved(trailId, false)
