@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.switchback.core.designsystem.component.EmptyState
+import app.switchback.core.designsystem.component.SecondaryButton
 import app.switchback.core.designsystem.component.TrailCard
 import app.switchback.core.designsystem.theme.SwitchbackTheme
 import app.switchback.core.model.Format
@@ -57,6 +58,8 @@ data class SavedCallbacks(
     val onTrailClick: (String) -> Unit = {},
     val onUnsave: (String) -> Unit = {},
     val onHikeClick: (String) -> Unit = {},
+    val onExploreClick: (() -> Unit)? = null,
+    val onRecordClick: (() -> Unit)? = null,
 )
 
 /** Stateless Saved tab: saved trails and the history of recorded hikes. */
@@ -109,6 +112,7 @@ private fun SavedList(state: SavedUiState, callbacks: SavedCallbacks) {
                 icon = Icons.Filled.Bookmarks,
                 title = "No saved trails yet",
                 message = "Browse Explore and tap the bookmark on any trail you want to come back to. It will wait for you here.",
+                action = callbacks.onExploreClick?.let { onClick -> @Composable { SecondaryButton("Explore trails", onClick) } },
             )
         }
         return
@@ -138,6 +142,7 @@ private fun HistoryList(state: SavedUiState, callbacks: SavedCallbacks) {
                 icon = Icons.Filled.Hiking,
                 title = "No hikes recorded yet",
                 message = "Head to the Record tab and tap Start. Your finished hikes, with their routes, will collect here.",
+                action = callbacks.onRecordClick?.let { onClick -> @Composable { SecondaryButton("Record a hike", onClick) } },
             )
         }
         return
