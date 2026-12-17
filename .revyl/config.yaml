@@ -1,3 +1,5 @@
+project:
+  id: 7749fa3f-4458-4f2d-ad04-d266e1134e8b
 # Revyl cloud build recipe for the iOS app (simulator .app). No secrets: the app needs no keys.
 # Run from the repo root: revyl build --remote --platform ios
 build:
