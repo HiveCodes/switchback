@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 struct FilterSheet: View {
     @Binding var filter: TrailFilter

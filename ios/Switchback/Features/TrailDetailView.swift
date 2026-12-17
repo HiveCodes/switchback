@@ -1,5 +1,6 @@
 import Charts
 import SwiftUI
+import SwitchbackKit
 
 struct TrailDetailView: View {
     let trail: Trail
@@ -51,13 +52,15 @@ struct TrailDetailView: View {
 
                     if !trail.tags.isEmpty {
                         section("Features") {
-                            HStack {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                              HStack {
                                 ForEach(trail.tags, id: \.self) { tag in
                                     Text(tag).font(.subheadline)
                                         .padding(.horizontal, 12).padding(.vertical, 6)
                                         .background(Theme.pine.opacity(0.12), in: Capsule())
                                         .foregroundStyle(Theme.pine)
                                 }
+                              }
                             }
                         }
                     }

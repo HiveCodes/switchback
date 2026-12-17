@@ -1,6 +1,7 @@
 import CoreLocation
 import MapLibre
 import SwiftUI
+import SwitchbackKit
 
 /// Map tab: every trail drawn on an open vector map, coloured by difficulty. Tap a line to select it.
 struct MapScreen: View {

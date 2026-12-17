@@ -1,41 +1,7 @@
 import CoreLocation
 import Foundation
 import Observation
-
-/// Pure accumulation of a track: distance and (noise-filtered) climbing. Unit tested.
-struct TrackAccumulator {
-    static let minStepMeters = 3.0
-    static let gainThresholdMeters = 3.0
-    static let maxAccuracyMeters = 50.0
-
-    private(set) var points: [TrackPoint] = []
-    private(set) var distanceMeters = 0.0
-    private(set) var gainMeters = 0.0
-    private var gainReference: Double?
-
-    mutating func add(_ p: TrackPoint) {
-        if let acc = p.accuracyMeters, acc > Self.maxAccuracyMeters { return }
-        if let last = points.last {
-            let d = Geo.distance(last.coordinate, p.coordinate)
-            if d < Self.minStepMeters { return }
-            distanceMeters += d
-        }
-        if let e = p.elevationMeters {
-            if let ref = gainReference {
-                let delta = e - ref
-                if delta >= Self.gainThresholdMeters {
-                    gainMeters += delta
-                    gainReference = e
-                } else if delta <= -Self.gainThresholdMeters {
-                    gainReference = e
-                }
-            } else {
-                gainReference = e
-            }
-        }
-        points.append(p)
-    }
-}
+import SwitchbackKit
 
 /// Drives a recording: start, pause, resume, finish. Feeds from GPS or the debug walk simulator.
 @Observable

@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 struct RecordView: View {
     @Environment(Recorder.self) private var recorder
@@ -79,6 +80,7 @@ struct RecordView: View {
 
             Button {
                 recorder.start(trail: trail)
+                router.pendingRecordingTrail = nil
             } label: { Label("Start recording", systemImage: "record.circle") }
                 .buttonStyle(PrimaryButtonStyle())
                 .accessibilityIdentifier("startRecording")
@@ -86,6 +88,7 @@ struct RecordView: View {
             #if DEBUG
             Button {
                 recorder.start(trail: trail, simulate: true)
+                router.pendingRecordingTrail = nil
             } label: { Label("Simulate walk (debug)", systemImage: "figure.walk.motion") }
                 .font(.subheadline)
                 .accessibilityIdentifier("simulateWalk")

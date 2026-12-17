@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 @main
 struct SwitchbackApp: App {

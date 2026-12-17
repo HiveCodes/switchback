@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwitchbackKit
 
 /// Loads the bundled dataset (`trails.json`, the same file the Android app ships).
 @Observable
@@ -13,7 +14,7 @@ final class TrailStore {
             guard let url = bundle.url(forResource: "trails", withExtension: "json") else {
                 throw CocoaError(.fileNoSuchFile)
             }
-            let dataset = try JSONDecoder().decode(TrailDataset.self, from: Data(contentsOf: url))
+            let dataset = try TrailDataset.load(from: url)
             trails = dataset.trails
             attribution = dataset.attribution
         } catch {

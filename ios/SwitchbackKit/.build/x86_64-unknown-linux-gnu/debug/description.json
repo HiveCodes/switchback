@@ -1,0 +1,751 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.xctest",
+      "packagePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit",
+      "productName" : "SwitchbackKitPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+    "SwitchbackKitPackageDiscoveredTests"
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.SwitchbackKit-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/sources",
+      "importPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Format.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Geo.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Hike.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrackAccumulator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Trail.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrailSearch.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SwitchbackKit",
+      "moduleOutputPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKit.swiftmodule",
+      "objects" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Format.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Geo.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Hike.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrackAccumulator.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Trail.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrailSearch.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j4",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-g",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "switchbackkit",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Format.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Geo.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Hike.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrackAccumulator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Trail.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrailSearch.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKit.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Format.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Geo.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Hike.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrackAccumulator.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Trail.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrailSearch.swift"
+      ],
+      "tempsPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.SwitchbackKitPackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/sources",
+      "importPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SwitchbackKitPackageDiscoveredTests",
+      "moduleOutputPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageDiscoveredTests.swiftmodule",
+      "objects" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.swift.o",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j4",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-g",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "switchbackkit",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageDiscoveredTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift"
+      ],
+      "tempsPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.SwitchbackKitPackageTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/sources",
+      "importPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageDiscoveredTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SwitchbackKitPackageTests",
+      "moduleOutputPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageTests.swiftmodule",
+      "objects" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j4",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-g",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "switchbackkit",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.SwitchbackKitTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/sources",
+      "importPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Tests/SwitchbackKitTests/SwitchbackKitTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKit.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SwitchbackKitTests",
+      "moduleOutputPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitTests.swiftmodule",
+      "objects" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/SwitchbackKitTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j4",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-g",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "switchbackkit",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/SwitchbackKitTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Tests/SwitchbackKitTests/SwitchbackKitTests.swift"
+      ],
+      "tempsPath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "SwitchbackKit" : [
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "SwitchbackKit",
+      "-package-name",
+      "switchbackkit",
+      "-incremental",
+      "-c",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Format.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Geo.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Hike.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrackAccumulator.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Trail.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrailSearch.swift",
+      "-I",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j4",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-g",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "switchbackkit",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "SwitchbackKitPackageDiscoveredTests" : [
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "SwitchbackKitPackageDiscoveredTests",
+      "-package-name",
+      "switchbackkit",
+      "-incremental",
+      "-c",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift",
+      "-I",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j4",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-g",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "switchbackkit",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "SwitchbackKitPackageTests" : [
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "SwitchbackKitPackageTests",
+      "-package-name",
+      "switchbackkit",
+      "-incremental",
+      "-c",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift",
+      "-I",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j4",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-g",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "switchbackkit",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "SwitchbackKitTests" : [
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "SwitchbackKitTests",
+      "-package-name",
+      "switchbackkit",
+      "-incremental",
+      "-c",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Tests/SwitchbackKitTests/SwitchbackKitTests.swift",
+      "-I",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j4",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-g",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "switchbackkit",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "SwitchbackKit" : [
+
+    ],
+    "SwitchbackKitPackageDiscoveredTests" : [
+      "SwitchbackKitTests",
+      "SwitchbackKit"
+    ],
+    "SwitchbackKitPackageTests" : [
+      "SwitchbackKitPackageDiscoveredTests",
+      "SwitchbackKitTests",
+      "SwitchbackKit"
+    ],
+    "SwitchbackKitTests" : [
+      "SwitchbackKit"
+    ]
+  },
+  "testDiscoveryCommands" : {
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/SwitchbackKitTests.swift.o"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift"
+        }
+      ]
+    }
+  },
+  "testEntryPointCommands" : {
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/Modules/SwitchbackKitPackageDiscoveredTests.swiftmodule"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "writeCommands" : {
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Format.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Geo.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Hike.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrackAccumulator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/Trail.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Sources/SwitchbackKit/TrailSearch.swift"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/sources"
+    },
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/sources"
+    },
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/sources"
+    },
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Format.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Geo.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Hike.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/SwitchbackKit.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrackAccumulator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/Trail.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKit.build/TrailSearch.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitPackageDiscoveredTests.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/SwitchbackKitPackageTests.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/SwitchbackKitTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/SwitchbackKitTests.swiftmodule.o"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageTests.product/Objects.LinkFileList"
+    },
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/Tests/SwitchbackKitTests/SwitchbackKitTests.swift"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitTests.build/sources"
+    },
+    "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/tmp/swiftroot/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/swift-version--3EFDC3B3A2AED301.txt"
+    }
+  }
+}

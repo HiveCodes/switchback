@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 struct OnboardingView: View {
     let onFinish: () -> Void

@@ -1,0 +1,17 @@
+{
+  "": {
+    "swift-dependencies": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/master.swiftdeps"
+  },
+  "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/SwitchbackKitTests.swift": {
+    "dependencies": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.d",
+    "object": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.swift.o",
+    "swiftmodule": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests~partial.swiftmodule",
+    "swift-dependencies": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/SwitchbackKitTests.swiftdeps"
+  },
+  "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.derived/all-discovered-tests.swift": {
+    "dependencies": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.d",
+    "object": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.swift.o",
+    "swiftmodule": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests~partial.swiftmodule",
+    "swift-dependencies": "/workspaces/session-1797539861243-60b88e/.claude/worktrees/agent-a930e47795c4540ec/ios/SwitchbackKit/.build/x86_64-unknown-linux-gnu/debug/SwitchbackKitPackageDiscoveredTests.build/all-discovered-tests.swiftdeps"
+  }
+}

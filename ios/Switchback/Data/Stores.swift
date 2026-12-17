@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwitchbackKit
 
 /// Bookmarked trails, kept in `UserDefaults`.
 @Observable

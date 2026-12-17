@@ -11,6 +11,8 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 packages:
+  SwitchbackKit:
+    path: SwitchbackKit
   MapLibre:
     url: https://github.com/maplibre/maplibre-gl-native-distribution
     from: 6.0.0
@@ -25,6 +27,7 @@ targets:
         group: Data
         buildPhase: resources
     dependencies:
+      - package: SwitchbackKit
       - package: MapLibre
         product: MapLibre
     info:

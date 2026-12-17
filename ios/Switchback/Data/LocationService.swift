@@ -1,5 +1,6 @@
 import CoreLocation
 import Observation
+import SwitchbackKit
 
 /// Thin wrapper over `CLLocationManager`: authorisation, last known fix, and a callback for track updates.
 @Observable
@@ -10,8 +11,9 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private let manager = CLLocationManager()
 
     override init() {
-        authorization = manager.authorizationStatus
+        authorization = .notDetermined
         super.init()
+        authorization = manager.authorizationStatus
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = 5

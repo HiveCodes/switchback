@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 /// Small deterministic generator (FNV-1a seed, SplitMix64 stream) so art is stable per trail id.
 struct SeededRandom {

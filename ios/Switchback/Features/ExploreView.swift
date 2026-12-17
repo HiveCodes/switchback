@@ -1,4 +1,5 @@
 import SwiftUI
+import SwitchbackKit
 
 struct ExploreView: View {
     @Environment(TrailStore.self) private var store
