@@ -23,12 +23,19 @@ object TrailGeometry {
         var best = Double.MAX_VALUE
         for (i in 0 until line.size - 1) {
             val d = segmentDistance(
-                (line[i].lng - p.lng) * kx, (line[i].lat - p.lat) * METERS_PER_DEGREE,
-                (line[i + 1].lng - p.lng) * kx, (line[i + 1].lat - p.lat) * METERS_PER_DEGREE,
+                wrapLng(line[i].lng - p.lng) * kx, (line[i].lat - p.lat) * METERS_PER_DEGREE,
+                wrapLng(line[i + 1].lng - p.lng) * kx, (line[i + 1].lat - p.lat) * METERS_PER_DEGREE,
             )
             if (d < best) best = d
         }
         return best
+    }
+
+    /** Wraps a longitude difference into [-180, 180] so segments crossing the antimeridian stay short. */
+    private fun wrapLng(deg: Double): Double = when {
+        deg > 180.0 -> deg - 360.0
+        deg < -180.0 -> deg + 360.0
+        else -> deg
     }
 
     /** Distance from the origin to the segment (ax, ay)-(bx, by). */
@@ -52,7 +59,7 @@ object TrailGeometry {
             val steps = (TrailSearch.distanceMeters(a, b) / maxSpacingMeters).toInt()
             for (s in 1..steps) {
                 val f = s.toDouble() / (steps + 1)
-                out += LatLng(a.lat + f * (b.lat - a.lat), a.lng + f * (b.lng - a.lng))
+                out += LatLng(a.lat + f * (b.lat - a.lat), wrapLng(a.lng + f * wrapLng(b.lng - a.lng)))
             }
             out += b
         }
