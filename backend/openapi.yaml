@@ -1,0 +1,197 @@
+openapi: 3.0.3
+info:
+  title: Switchback trail API
+  version: 0.1.0
+  description: |
+    Optional nearby/search API over the same dataset the apps bundle (`data/bundle/trails.json`,
+    schema in `data/SCHEMA.md`). The apps work fully offline and never require it.
+    List endpoints return summaries (no `path`, no `elevationProfile`) unless `full=true`.
+servers:
+  - url: http://localhost:8080
+  - url: https://switchback.hivecodes.app
+    description: Suggested hosting name; not deployed by this repository.
+paths:
+  /v1/health:
+    get:
+      summary: Liveness and dataset size
+      operationId: health
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /v1/trails/nearby:
+    get:
+      summary: Nearest trails, by distance to the closest path point
+      operationId: nearby
+      parameters:
+        - { name: lat, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: lng, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
+        - name: radius_m
+          in: query
+          description: Search radius in metres.
+          schema: { type: number, default: 25000, exclusiveMinimum: true, minimum: 0, maximum: 500000 }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Full"
+      responses:
+        "200": { $ref: "#/components/responses/TrailList" }
+        "400": { $ref: "#/components/responses/Error" }
+  /v1/trails/search:
+    get:
+      summary: Filtered search (same semantics as the Android TrailFilter)
+      description: |
+        `q` is a case-insensitive substring match on name, region and tags. Empty or omitted
+        filters mean "no constraint". With `lat` and `lng`, results carry the distance to the
+        trailhead, `radius_m` limits it, and the default order is nearest first; otherwise results
+        are ordered by name.
+      operationId: search
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - name: difficulty
+          in: query
+          description: Comma-separated list of `easy`, `moderate`, `hard`.
+          schema: { type: string, example: "easy,moderate" }
+        - name: route_type
+          in: query
+          description: Comma-separated list of `loop`, `out_and_back`, `point_to_point`.
+          schema: { type: string, example: "loop" }
+        - name: tags
+          in: query
+          description: Comma-separated; a trail must have all of them.
+          schema: { type: string, example: "views,lake" }
+        - { name: min_length_m, in: query, schema: { type: number, minimum: 0 } }
+        - { name: max_length_m, in: query, schema: { type: number, minimum: 0 } }
+        - { name: max_gain_m, in: query, schema: { type: number, minimum: 0 } }
+        - { name: lat, in: query, description: Needs `lng`., schema: { type: number } }
+        - { name: lng, in: query, description: Needs `lat`., schema: { type: number } }
+        - { name: radius_m, in: query, description: Needs `lat` and `lng`., schema: { type: number, minimum: 0 } }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [relevance, distance, length, elevation_gain, name], default: relevance }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Full"
+      responses:
+        "200": { $ref: "#/components/responses/TrailList" }
+        "400": { $ref: "#/components/responses/Error" }
+  /v1/trails/bbox:
+    get:
+      summary: Trails with a path point or trailhead inside a bounding box
+      description: Results are ordered by name. `min_lng > max_lng` means the box crosses the antimeridian.
+      operationId: bbox
+      parameters:
+        - { name: min_lat, in: query, required: true, schema: { type: number } }
+        - { name: min_lng, in: query, required: true, schema: { type: number } }
+        - { name: max_lat, in: query, required: true, schema: { type: number } }
+        - { name: max_lng, in: query, required: true, schema: { type: number } }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 1000 }
+        - $ref: "#/components/parameters/Full"
+      responses:
+        "200": { $ref: "#/components/responses/TrailList" }
+        "400": { $ref: "#/components/responses/Error" }
+  /v1/trails/{id}:
+    get:
+      summary: One trail, with its path and elevation profile
+      operationId: getTrail
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trail" }
+        "404": { $ref: "#/components/responses/Error" }
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Full:
+      name: full
+      in: query
+      description: Include `path` and `elevationProfile` in list results.
+      schema: { type: boolean, default: false }
+  responses:
+    TrailList:
+      description: OK
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/TrailList" }
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Health:
+      type: object
+      required: [status, trails, indexedPoints, attribution]
+      properties:
+        status: { type: string, example: ok }
+        trails: { type: integer }
+        indexedPoints: { type: integer }
+        attribution: { type: string }
+    LatLng:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat: { type: number }
+        lng: { type: number }
+    ElevationPoint:
+      type: object
+      required: [distanceMeters, elevationMeters]
+      properties:
+        distanceMeters: { type: number }
+        elevationMeters: { type: number }
+    TrailSummary:
+      type: object
+      required: [id, name, difficulty, routeType, lengthMeters, elevationGainMeters, trailhead]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        region: { type: string }
+        summary: { type: string }
+        difficulty: { type: string, enum: [easy, moderate, hard] }
+        routeType: { type: string, enum: [loop, out_and_back, point_to_point] }
+        lengthMeters: { type: number }
+        elevationGainMeters: { type: number }
+        minElevationMeters: { type: number }
+        maxElevationMeters: { type: number }
+        estimatedMinutes: { type: integer }
+        trailhead: { $ref: "#/components/schemas/LatLng" }
+        tags: { type: array, items: { type: string } }
+        source: { type: string }
+        distanceMeters:
+          type: number
+          description: Present when the request had a position. Metres, rounded to 0.1.
+    Trail:
+      allOf:
+        - $ref: "#/components/schemas/TrailSummary"
+        - type: object
+          properties:
+            path: { type: array, items: { $ref: "#/components/schemas/LatLng" } }
+            elevationProfile: { type: array, items: { $ref: "#/components/schemas/ElevationPoint" } }
+    TrailList:
+      type: object
+      required: [count, results]
+      properties:
+        count: { type: integer }
+        results:
+          type: array
+          description: Summaries, or full trails with `full=true`.
+          items: { $ref: "#/components/schemas/Trail" }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, enum: [bad_request, not_found] }
+            message: { type: string }
