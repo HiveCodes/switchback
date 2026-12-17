@@ -50,6 +50,7 @@ import app.switchback.core.model.Trail
 internal class TrailMapOverlay(
     private val style: Style,
     private val palette: MapPalette,
+    /** MapLibre sizes are in physical pixels, so every dp value below is scaled by this. */
     private val density: Float,
     offline: Boolean,
 ) {
@@ -63,10 +64,10 @@ internal class TrailMapOverlay(
     init {
         style.addImage(ARROW_IMAGE, arrowBitmap(), true)
         val trailLayers = listOf(
-            lineLayer("casing", LINES, palette.casing, widths(2.0, 4.5, 9.0, extra = 3f)),
-            lineLayer("line", LINES, null, widths(2.0, 4.5, 9.0)),
-            lineLayer("selected-casing", LINES, palette.casing, widths(3.5, 7.5, 14.0, extra = 4f)),
-            lineLayer("selected-line", LINES, palette.selected, widths(3.5, 7.5, 14.0)),
+            lineLayer("casing", LINES, palette.casing, widths(1.5, 3.0, 5.0, extra = 1.5f)),
+            lineLayer("line", LINES, null, widths(1.5, 3.0, 5.0)),
+            lineLayer("selected-casing", LINES, palette.casing, widths(2.5, 4.5, 7.0, extra = 2f)),
+            lineLayer("selected-line", LINES, palette.selected, widths(2.5, 4.5, 7.0)),
             arrowLayer(),
             CircleLayer("trailheads", TRAILHEADS).withProperties(
                 circleColor(toColor(get(MapGeoJson.PROP_COLOR))),
@@ -155,7 +156,7 @@ internal class TrailMapOverlay(
         symbolSpacing(56f),
         iconImage(ARROW_IMAGE),
         iconColor(palette.casing),
-        iconSize(0.9f),
+        iconSize(0.8f),
         iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
         iconAllowOverlap(true),
         iconIgnorePlacement(true),
@@ -163,12 +164,12 @@ internal class TrailMapOverlay(
 
     private fun graticuleLayer() = LineLayer("graticule", GRATICULE).withProperties(
         lineColor(palette.graticule),
-        lineWidth(1f * density),
+        lineWidth(density),
     )
 
     /** A white chevron pointing right (the direction a line is drawn), as an SDF image. */
     private fun arrowBitmap(): Bitmap {
-        val size = (ARROW_DP * density).toInt().coerceAtLeast(8)
+        val size = ARROW_PX
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val s = size.toFloat()
         val path = Path().apply {
@@ -195,7 +196,7 @@ internal class TrailMapOverlay(
         const val LOCATION = "switchback-location"
         const val GRATICULE = "switchback-graticule"
         const val ARROW_IMAGE = "switchback-arrow"
-        const val ARROW_DP = 20f
+        const val ARROW_PX = 40
         const val DIMMED_OPACITY = 0.4f
     }
 }

@@ -16,7 +16,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import app.switchback.core.designsystem.theme.SwitchbackTheme
@@ -54,13 +53,12 @@ fun TrailMapPreviewCanvas(
             val bounds = (cameraTarget(trails, null) ?: GeoBounds.of(track + listOfNotNull(myLocation)))
                 ?.withMinSpan(GeoBounds.MIN_SPAN_DEGREES) ?: return@Canvas
             // Frame the data inside whatever the overlays leave free, as the real map does.
-            inset(
-                contentPadding.calculateLeftPadding(direction).toPx(),
-                contentPadding.calculateTopPadding().toPx(),
-                contentPadding.calculateRightPadding(direction).toPx(),
-                contentPadding.calculateBottomPadding().toPx(),
-            ) {
-                val projection = Projection(bounds, size.width, size.height, 28.dp.toPx())
+            val left = contentPadding.calculateLeftPadding(direction).toPx()
+            val top = contentPadding.calculateTopPadding().toPx()
+            val right = contentPadding.calculateRightPadding(direction).toPx()
+            val bottom = contentPadding.calculateBottomPadding().toPx()
+            run {
+                val projection = Projection(bounds, Offset(left, top), size.width - left - right, size.height - top - bottom, 28.dp.toPx())
                 drawGraticule(projection, bounds, grid)
 
                 val dim = if (selectedTrailId == null) 1f else 0.4f
@@ -110,13 +108,13 @@ private fun DrawScope.drawGraticule(projection: Projection, bounds: GeoBounds, c
 }
 
 /** Equirectangular fit of [bounds] into a viewport, scaling longitude by cos(latitude). */
-private class Projection(private val bounds: GeoBounds, width: Float, height: Float, pad: Float) {
+private class Projection(private val bounds: GeoBounds, origin: Offset, width: Float, height: Float, pad: Float) {
     private val lngScale = cos(Math.toRadians(bounds.center.lat))
     private val spanX = (bounds.lngSpan * lngScale).coerceAtLeast(1e-9)
     private val spanY = bounds.latSpan.coerceAtLeast(1e-9)
     private val scale = minOf((width - 2 * pad) / spanX, (height - 2 * pad) / spanY).toFloat()
-    private val originX = (width - (spanX * scale).toFloat()) / 2
-    private val originY = (height - (spanY * scale).toFloat()) / 2
+    private val originX = origin.x + (width - (spanX * scale).toFloat()) / 2
+    private val originY = origin.y + (height - (spanY * scale).toFloat()) / 2
 
     fun offset(p: LatLng) = Offset(
         originX + ((p.lng - bounds.west) * lngScale * scale).toFloat(),

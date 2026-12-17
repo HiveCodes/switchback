@@ -67,7 +67,7 @@ internal data class MapPalette(
                 boundary = ink(0.35f),
                 label = ink(0.65f),
                 labelHalo = background.copy(alpha = 0.85f).toArgb(),
-                graticule = ink(0.10f),
+                graticule = ink(0.06f),
                 easy = easy.toArgb(),
                 moderate = moderate.toArgb(),
                 hard = hard.toArgb(),
