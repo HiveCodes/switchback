@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -32,6 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import app.switchback.core.designsystem.component.PrimaryButton
+import app.switchback.core.designsystem.component.SwitchbackFilterChip
+import app.switchback.core.designsystem.theme.SwitchbackTheme
+import androidx.compose.ui.draw.alpha
 import app.switchback.core.designsystem.theme.color
 import app.switchback.core.designsystem.theme.label
 import app.switchback.core.model.Difficulty
@@ -55,7 +60,7 @@ internal fun FilterSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         FilterSheetContent(filter, bounds, tags, units, nearestAvailable, resultCount, onChange, onClear, onDismiss)
     }
@@ -95,11 +100,11 @@ internal fun FilterSheetContent(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SortOption.entries.forEach { option ->
                         val enabled = option != SortOption.NEAREST || nearestAvailable
-                        FilterChip(
+                        SwitchbackFilterChip(
                             selected = filter.sort == option,
-                            enabled = enabled,
-                            onClick = { onChange(filter.copy(sort = option)) },
-                            label = { Text(option.label) },
+                            onClick = { if (enabled) onChange(filter.copy(sort = option)) },
+                            label = option.label,
+                            modifier = Modifier.alpha(if (enabled) 1f else 0.4f),
                         )
                     }
                 }
@@ -122,13 +127,16 @@ internal fun FilterSheetContent(
                                     ),
                                 )
                             },
-                            label = { Text(difficulty.label) },
+                            shape = SwitchbackTheme.shapes.pill,
+                            label = { Text(difficulty.label, style = MaterialTheme.typography.labelLarge) },
                             leadingIcon = if (selected) {
                                 { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
                             } else {
                                 null
                             },
                             colors = FilterChipDefaults.filterChipColors(
+                                containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
                                 selectedContainerColor = color,
                                 selectedLabelColor = MaterialTheme.colorScheme.surface,
                                 selectedLeadingIconColor = MaterialTheme.colorScheme.surface,
@@ -136,7 +144,7 @@ internal fun FilterSheetContent(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = selected,
-                                borderColor = color,
+                                borderColor = color.copy(alpha = 0.7f),
                                 selectedBorderColor = color,
                             ),
                         )
@@ -158,6 +166,7 @@ internal fun FilterSheetContent(
                         )
                     },
                     valueRange = 0f..bounds.maxLengthMeters.toFloat(),
+                    colors = sliderColors(),
                     modifier = Modifier.testTag("length-slider"),
                 )
             }
@@ -167,6 +176,7 @@ internal fun FilterSheetContent(
                     value = (filter.maxGainMeters ?: bounds.maxGainMeters).toFloat(),
                     onValueChange = { onChange(filter.copy(maxGainMeters = it.toDouble())) },
                     valueRange = 0f..bounds.maxGainMeters.toFloat(),
+                    colors = sliderColors(),
                     modifier = Modifier.testTag("gain-slider"),
                 )
             }
@@ -175,12 +185,12 @@ internal fun FilterSheetContent(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     RouteType.entries.forEach { type ->
                         val selected = type in filter.routeTypes
-                        FilterChip(
+                        SwitchbackFilterChip(
                             selected = selected,
                             onClick = {
                                 onChange(filter.copy(routeTypes = if (selected) filter.routeTypes - type else filter.routeTypes + type))
                             },
-                            label = { Text(type.label) },
+                            label = type.label,
                         )
                     }
                 }
@@ -191,10 +201,10 @@ internal fun FilterSheetContent(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         tags.forEach { tag ->
                             val selected = tag in filter.tags
-                            FilterChip(
+                            SwitchbackFilterChip(
                                 selected = selected,
                                 onClick = { onChange(filter.copy(tags = if (selected) filter.tags - tag else filter.tags + tag)) },
-                                label = { Text(tagLabel(tag)) },
+                                label = tagLabel(tag),
                             )
                         }
                     }
@@ -202,18 +212,15 @@ internal fun FilterSheetContent(
             }
             Spacer(Modifier.height(4.dp))
         }
-        Button(
+        PrimaryButton(
+            text = when (resultCount) {
+                0 -> "No trails match"
+                1 -> "Show 1 trail"
+                else -> "Show $resultCount trails"
+            },
             onClick = onDone,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp).testTag("show-results"),
-        ) {
-            Text(
-                when (resultCount) {
-                    0 -> "No trails match"
-                    1 -> "Show 1 trail"
-                    else -> "Show $resultCount trails"
-                },
-            )
-        }
+        )
     }
 }
 
@@ -254,3 +261,11 @@ internal val RouteType.label: String
     }
 
 internal fun tagLabel(tag: String): String = tag.replace('-', ' ').replaceFirstChar { it.uppercase() }
+
+@Composable
+private fun sliderColors() = SliderDefaults.colors(
+    thumbColor = MaterialTheme.colorScheme.primary,
+    activeTrackColor = MaterialTheme.colorScheme.primary,
+    inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
+    inactiveTickColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
+)

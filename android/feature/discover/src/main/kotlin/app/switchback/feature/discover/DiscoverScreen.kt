@@ -51,8 +51,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -60,7 +59,11 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.switchback.core.designsystem.component.EmptyState
+import app.switchback.core.designsystem.component.ContourBackground
 import app.switchback.core.designsystem.component.SectionHeader
+import app.switchback.core.designsystem.component.SecondaryButton
+import app.switchback.core.designsystem.component.PrimaryButton
+import app.switchback.core.designsystem.component.SwitchbackSearchBar
 import app.switchback.core.designsystem.component.TrailCard
 import app.switchback.core.designsystem.theme.SwitchbackTheme
 import app.switchback.core.model.Format
@@ -124,33 +127,37 @@ private fun Header(
     onOpenFilters: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val warm = lerp(primary, MaterialTheme.colorScheme.secondary, 0.35f)
+    Box(Modifier.fillMaxWidth().clipToBounds()) {
+    ContourBackground(Modifier.matchParentSize(), seed = "explore-header", animated = false)
+    Box(
+        Modifier.matchParentSize().background(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                0.65f to androidx.compose.ui.graphics.Color.Transparent,
+                1f to MaterialTheme.colorScheme.background,
+            ),
+        ),
+    )
     Column(
         Modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(listOf(primary, warm)),
-                RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
-            )
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 20.dp),
+            .padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f).padding(top = 8.dp)) {
                 Text(
                     "Switchback",
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.secondary,
                 )
                 Text(
                     "Where to next?",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             }
             IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Filled.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(Icons.Filled.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -159,42 +166,16 @@ private fun Header(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SearchField(query, onQueryChange, Modifier.weight(1f))
+            SwitchbackSearchBar(
+                query = query,
+                onQueryChange = onQueryChange,
+                placeholder = "Search trails or places",
+                modifier = Modifier.weight(1f).testTag("search"),
+            )
             FilterButton(activeFilters, onOpenFilters)
         }
     }
-}
-
-@Composable
-private fun SearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    val surface = MaterialTheme.colorScheme.surface
-    val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    TextField(
-        value = query,
-        onValueChange = onQueryChange,
-        modifier = modifier.testTag("search"),
-        singleLine = true,
-        shape = CircleShape,
-        placeholder = { Text("Search trails or places", color = muted, maxLines = 1) },
-        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = muted) },
-        trailingIcon = {
-            if (query.isNotEmpty()) {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Filled.Close, contentDescription = "Clear search", tint = muted)
-                }
-            }
-        },
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(),
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = surface,
-            unfocusedContainerColor = surface,
-            disabledContainerColor = surface,
-            focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-            unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-            disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-        ),
-    )
+    }
 }
 
 @Composable
@@ -202,9 +183,9 @@ private fun FilterButton(activeFilters: Int, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
-            .size(56.dp)
+            .size(52.dp)
             .semantics {
                 contentDescription = "Filters"
                 if (activeFilters > 0) stateDescription = "$activeFilters active"
@@ -258,7 +239,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultItems(
                 title = "No trails match",
                 message = "Try a shorter search or loosen a filter.",
                 modifier = Modifier.fillMaxWidth(),
-                action = { Button(onClick = actions.onClearAll) { Text("Clear all") } },
+                action = { PrimaryButton("Clear all", actions.onClearAll) },
             )
         }
     } else {
@@ -392,7 +373,7 @@ private fun InfoCard(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
             )
             Spacer(Modifier.height(2.dp))
-            OutlinedButton(onClick = onAction) { Text(actionLabel) }
+            SecondaryButton(actionLabel, onAction)
         }
     }
 }

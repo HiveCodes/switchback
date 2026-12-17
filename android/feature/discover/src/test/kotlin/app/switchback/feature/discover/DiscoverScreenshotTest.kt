@@ -77,6 +77,7 @@ class DiscoverScreenshotTest {
     @Test fun emptyDark() = shoot("explore-empty-dark", true) { DiscoverScreen(empty, DiscoverActions()) }
 
     private fun sheet(dark: Boolean, name: String) = shoot(name, dark) {
+        androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
         FilterSheetContent(
             filter = FilterState(
                 difficulties = setOf(Difficulty.EASY, Difficulty.MODERATE),
@@ -91,8 +92,9 @@ class DiscoverScreenshotTest {
             onChange = {},
             onClear = {},
             onDone = {},
-            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface),
+            modifier = Modifier.fillMaxWidth(),
         )
+        }
     }
 
     @Test fun filterSheetLight() = sheet(false, "explore-filters-light")

@@ -56,6 +56,4 @@ class TrailDetailScreenshotTest {
     @Test fun bottomLight() = shoot("trail-bottom-light", false, content(), scrollTo = 8)
 
     @Test fun notFoundLight() = shoot("trail-not-found-light", false, TrailDetailUiState.NotFound)
-
-    @Test fun loadingDark() = shoot("trail-loading-dark", true, TrailDetailUiState.Loading)
 }

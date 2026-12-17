@@ -70,7 +70,10 @@ import app.switchback.core.designsystem.component.DifficultyBadge
 import app.switchback.core.designsystem.component.ElevationChart
 import app.switchback.core.designsystem.component.EmptyState
 import app.switchback.core.designsystem.component.SaveButton
-import app.switchback.core.designsystem.component.StatTile
+import app.switchback.core.designsystem.component.PrimaryButton
+import app.switchback.core.designsystem.component.SecondaryButton
+import app.switchback.core.designsystem.component.StatGrid
+import app.switchback.core.designsystem.component.StatItem
 import app.switchback.core.designsystem.component.TrailArt
 import app.switchback.core.map.TrailMap
 import app.switchback.core.model.Format
@@ -101,19 +104,23 @@ fun TrailDetailScreen(
     modifier: Modifier = Modifier,
 ) {
     when (state) {
-        TrailDetailUiState.Loading -> Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-            CircularProgressIndicator(Modifier.align(Alignment.Center))
-            PlainBackButton(actions.onBack)
+        TrailDetailUiState.Loading -> Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box {
+                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                PlainBackButton(actions.onBack)
+            }
         }
-        TrailDetailUiState.NotFound -> Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        TrailDetailUiState.NotFound -> Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+          Box {
             EmptyState(
                 icon = Icons.Outlined.Landscape,
                 title = "Trail not found",
                 message = "This trail is no longer in the data. Head back and pick another.",
                 modifier = Modifier.align(Alignment.Center),
-                action = { Button(onClick = actions.onBack) { Text("Go back") } },
+                action = { PrimaryButton("Go back", actions.onBack) },
             )
             PlainBackButton(actions.onBack)
+          }
         }
         is TrailDetailUiState.Content -> TrailContent(state, actions, modifier)
     }
@@ -270,23 +277,15 @@ private fun MapCard(trail: Trail) {
 
 @Composable
 private fun StatsGrid(trail: Trail, units: Units) {
-    val primary = MaterialTheme.colorScheme.primary
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = ContentPadding, vertical = 8.dp)
-            .background(primary.copy(alpha = 0.07f), RoundedCornerShape(24.dp))
-            .padding(8.dp),
-    ) {
-        Row {
-            StatTile("Length", Format.distance(trail.lengthMeters, units), Modifier.weight(1f), Icons.Outlined.Straighten)
-            StatTile("Elevation gain", Format.elevation(trail.elevationGainMeters, units), Modifier.weight(1f), Icons.Outlined.TrendingUp)
-        }
-        Row {
-            StatTile("Est. time", Format.duration(trail.estimatedMinutes), Modifier.weight(1f), Icons.Outlined.Schedule)
-            StatTile("Highest point", Format.elevation(trail.maxElevationMeters, units), Modifier.weight(1f), Icons.Outlined.Terrain)
-        }
-    }
+    StatGrid(
+        stats = listOf(
+            StatItem("Length", Format.distance(trail.lengthMeters, units), Icons.Outlined.Straighten),
+            StatItem("Elevation gain", Format.elevation(trail.elevationGainMeters, units), Icons.Outlined.TrendingUp),
+            StatItem("Est. time", Format.duration(trail.estimatedMinutes), Icons.Outlined.Schedule),
+            StatItem("Highest point", Format.elevation(trail.maxElevationMeters, units), Icons.Outlined.Terrain),
+        ),
+        modifier = Modifier.padding(horizontal = ContentPadding, vertical = 8.dp),
+    )
 }
 
 @Composable
@@ -299,19 +298,6 @@ private fun ElevationSection(trail: Trail, units: Units) {
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ElevationChart(trail.elevationProfile, units, Modifier.fillMaxWidth())
-                Row(Modifier.fillMaxWidth()) {
-                    Text(
-                        "Low " + Format.elevation(trail.minElevationMeters, units),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = muted(),
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        "High " + Format.elevation(trail.maxElevationMeters, units),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = muted(),
-                    )
-                }
             }
         }
     }
@@ -378,11 +364,7 @@ private fun GettingThere(trail: Trail, onOpenInMaps: () -> Unit) {
                         Text(coordinates(trail.trailhead), style = MaterialTheme.typography.bodyMedium, color = muted())
                     }
                 }
-                OutlinedButton(onClick = onOpenInMaps, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.Map, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("Open in maps")
-                }
+                SecondaryButton("Open in maps", onOpenInMaps, Modifier.fillMaxWidth(), icon = Icons.Outlined.Map)
             }
         }
     }
@@ -406,14 +388,12 @@ private fun Attribution(trail: Trail, attribution: String) {
 private fun StartBar(onStartHike: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
         Box(Modifier.navigationBarsPadding().padding(horizontal = ContentPadding, vertical = 12.dp)) {
-            Button(
+            PrimaryButton(
+                text = "Start hike",
                 onClick = onStartHike,
-                modifier = Modifier.fillMaxWidth().height(52.dp).testTag("start-hike"),
-            ) {
-                Icon(Icons.Filled.PlayArrow, null)
-                Spacer(Modifier.width(8.dp))
-                Text("Start hike", style = MaterialTheme.typography.titleMedium)
-            }
+                icon = Icons.Filled.PlayArrow,
+                modifier = Modifier.fillMaxWidth().testTag("start-hike"),
+            )
         }
     }
 }
