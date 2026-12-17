@@ -19,4 +19,9 @@ class TrailGeometryTest {
         assertTrue(points.size > 2)
         points.forEach { assertTrue(it.lng >= 179.99 || it.lng <= -179.99) }
     }
+
+    @Test fun distantSegmentIsNotMistakenForNearbyOne() {
+        val trail = TestTrails.trail("far", path = listOf(LatLng(0.0, 0.0), LatLng(0.0, 1.0)))
+        assertTrue(TrailGeometry.distanceToTrail(LatLng(0.0, -179.5), trail) > 10_000_000.0)
+    }
 }

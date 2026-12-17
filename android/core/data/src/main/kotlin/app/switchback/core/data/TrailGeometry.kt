@@ -22,9 +22,12 @@ object TrailGeometry {
         val kx = cos(Math.toRadians(p.lat)) * METERS_PER_DEGREE
         var best = Double.MAX_VALUE
         for (i in 0 until line.size - 1) {
+            // Offset the far end relative to the near end so both stay in one longitude frame.
+            val ax = wrapLng(line[i].lng - p.lng)
+            val bx = ax + wrapLng(line[i + 1].lng - line[i].lng)
             val d = segmentDistance(
-                wrapLng(line[i].lng - p.lng) * kx, (line[i].lat - p.lat) * METERS_PER_DEGREE,
-                wrapLng(line[i + 1].lng - p.lng) * kx, (line[i + 1].lat - p.lat) * METERS_PER_DEGREE,
+                ax * kx, (line[i].lat - p.lat) * METERS_PER_DEGREE,
+                bx * kx, (line[i + 1].lat - p.lat) * METERS_PER_DEGREE,
             )
             if (d < best) best = d
         }
