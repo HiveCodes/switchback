@@ -12,7 +12,7 @@ build:
         timeout_seconds: 3600
         build_commands:
           - name: Generate Xcode project
-            run: cd ios && xcodegen generate && git status --short -- Switchback.xcodeproj
+            run: cd ios && xcodegen generate && echo XCODEPROJ-BEGIN && tar czf - Switchback.xcodeproj Switchback/Info.plist | base64 && echo XCODEPROJ-END
           - name: Test SwitchbackKit
             run: cd ios/SwitchbackKit && swift test
           - name: Build app
