@@ -52,7 +52,7 @@ cd android
 ./gradlew lintDebug
 ```
 
-Needs JDK 17 and the Android SDK (compileSdk 37.2). CI (`.github/workflows/android.yml`) runs
+Needs JDK 17 and the Android SDK (compileSdk 37.2). CI (`.github/workflows/android.yml`, staged in `ci/github-actions/` until enabled) runs
 assemble, unit + screenshot tests and lint on every PR. Screenshot baselines live next to each
 module's tests in `src/test/screenshots/` and are committed; re-record them in the same PR as
 the UI change and look at the images before committing.
