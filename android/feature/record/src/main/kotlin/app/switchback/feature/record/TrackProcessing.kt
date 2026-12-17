@@ -74,14 +74,12 @@ class TrackProcessor(private val config: TrackConfig = TrackConfig()) {
     private var moving = 0L
     private var gain = 0.0
     private var elevationRef: Double? = null
-    private var lastGoodFixTime: Long? = null
     private var gap = false
 
     val points: List<TrackPoint> get() = kept
 
     fun markGap() {
         gap = true
-        lastGoodFixTime = null
     }
 
     /** Returns true when the fix became part of the track. */
@@ -91,18 +89,15 @@ class TrackProcessor(private val config: TrackConfig = TrackConfig()) {
         val previous = kept.lastOrNull()
         if (previous != null && fix.timeMillis <= previous.timeMillis) return false
 
-        val sinceGoodFix = lastGoodFixTime?.let { fix.timeMillis - it }
-        lastGoodFixTime = fix.timeMillis
-
         if (previous != null && !gap) {
             val d = Geo.haversine(previous.lat, previous.lng, fix.lat, fix.lng)
             if (d < config.minDistanceMeters) return false
             val dt = fix.timeMillis - previous.timeMillis
             val speed = d / (dt / 1000.0)
-            val movingNow = speed >= config.movingSpeedMetersPerSecond ||
-                (fix.speedMetersPerSecond ?: 0f) >= config.movingSpeedMetersPerSecond
-            if (movingNow) {
-                moving += (sinceGoodFix ?: dt).coerceIn(0, config.maxMovingGapMillis)
+            // Time between kept points counts as moving only when the pace over that stretch was
+            // a walk. Standing still keeps no points, so it never adds up.
+            if (speed >= config.movingSpeedMetersPerSecond) {
+                moving += dt.coerceIn(0, config.maxMovingGapMillis)
             }
             distance += d
         }

@@ -27,10 +27,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,9 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.switchback.core.designsystem.component.PrimaryButton
+import app.switchback.core.designsystem.component.SecondaryButton
 import app.switchback.core.designsystem.theme.SwitchbackTheme
 import app.switchback.core.map.TrailMap
 import app.switchback.core.model.Format
@@ -91,7 +90,8 @@ fun RecordScreen(
     callbacks: RecordCallbacks,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+      Box(Modifier.fillMaxSize()) {
         if (state.phase == RecorderStatus.Idle) {
             IdleContent(state, permission, callbacks)
         } else {
@@ -104,6 +104,7 @@ fun RecordScreen(
                 text = { Text(notice) },
             )
         }
+    }
     }
 }
 
@@ -173,9 +174,7 @@ private fun IdleContent(state: RecordUiState, permission: LocationPermission, ca
                 LocationPermission.Granted -> {
                     StartButton(onClick = callbacks.onStart)
                     if (state.simulateAvailable) {
-                        OutlinedButton(onClick = callbacks.onSimulate, modifier = Modifier.testTag(RecordTags.SIMULATE)) {
-                            Text("Simulate walk (debug)")
-                        }
+                        SecondaryButton("Simulate walk (debug)", callbacks.onSimulate, Modifier.testTag(RecordTags.SIMULATE))
                     }
                 }
                 LocationPermission.NotAsked -> PermissionCard(
@@ -206,6 +205,10 @@ private fun StartButton(onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier.size(132.dp).testTag(RecordTags.START),
         shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+        ),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -233,8 +236,8 @@ private fun PermissionCard(
             }
             Text(message, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onPrimary) { Text(primaryLabel) }
-                if (secondaryLabel != null) TextButton(onClick = onSecondary) { Text(secondaryLabel) }
+                PrimaryButton(primaryLabel, onPrimary)
+                if (secondaryLabel != null) SecondaryButton(secondaryLabel, onSecondary)
             }
         }
     }
@@ -270,7 +273,7 @@ private fun ActiveContent(state: RecordUiState, callbacks: RecordCallbacks) {
             }
         }
         Surface(
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
             color = MaterialTheme.colorScheme.surface,
             shadowElevation = 12.dp,
         ) {
@@ -283,10 +286,7 @@ private fun ActiveContent(state: RecordUiState, callbacks: RecordCallbacks) {
                 Text(
                     Format.durationMillis(state.stats.elapsedMillis),
                     modifier = Modifier.testTag(RecordTags.ELAPSED),
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontFeatureSettings = "tnum",
-                        fontWeight = FontWeight.Bold,
-                    ),
+                    style = SwitchbackTheme.stats.hero,
                     color = if (paused) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -296,33 +296,23 @@ private fun ActiveContent(state: RecordUiState, callbacks: RecordCallbacks) {
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (paused) {
-                        Button(
-                            onClick = callbacks.onResume,
-                            modifier = Modifier.weight(1f).height(56.dp).testTag(RecordTags.RESUME),
-                        ) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                            Text("Resume", Modifier.padding(start = 8.dp))
-                        }
+                        SecondaryButton(
+                            "Resume", callbacks.onResume,
+                            Modifier.weight(1f).height(56.dp).testTag(RecordTags.RESUME),
+                            icon = Icons.Filled.PlayArrow,
+                        )
                     } else {
-                        FilledTonalButton(
-                            onClick = callbacks.onPause,
-                            modifier = Modifier.weight(1f).height(56.dp).testTag(RecordTags.PAUSE),
-                        ) {
-                            Icon(Icons.Filled.Pause, contentDescription = null)
-                            Text("Pause", Modifier.padding(start = 8.dp))
-                        }
+                        SecondaryButton(
+                            "Pause", callbacks.onPause,
+                            Modifier.weight(1f).height(56.dp).testTag(RecordTags.PAUSE),
+                            icon = Icons.Filled.Pause,
+                        )
                     }
-                    Button(
-                        onClick = { confirmFinish = true },
-                        modifier = Modifier.weight(1f).height(56.dp).testTag(RecordTags.FINISH),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = SwitchbackTheme.colors.recording,
-                            contentColor = MaterialTheme.colorScheme.surface,
-                        ),
-                    ) {
-                        Icon(Icons.Filled.Check, contentDescription = null)
-                        Text("Finish", Modifier.padding(start = 8.dp))
-                    }
+                    PrimaryButton(
+                        "Finish", { confirmFinish = true },
+                        Modifier.weight(1f).height(56.dp).testTag(RecordTags.FINISH),
+                        icon = Icons.Filled.Check,
+                    )
                 }
                 TextButton(onClick = { confirmDiscard = true }) {
                     Text("Discard hike", color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -394,10 +384,7 @@ private fun StatusChip(paused: Boolean) {
 @Composable
 private fun LiveStat(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            value,
-            style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum", fontWeight = FontWeight.SemiBold),
-        )
+        Text(value, style = SwitchbackTheme.stats.medium)
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

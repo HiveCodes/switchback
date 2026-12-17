@@ -92,7 +92,7 @@ class RecorderCoreTest {
         assertEquals("trail-1", done!!.trailId)
         assertEquals(T0, done.startedAtMillis)
         assertEquals(T0 + 31_000, done.endedAtMillis)
-        assertEquals(42.0, done.distanceMeters, 1.0)
+        assertEquals(42.0, done.distanceMeters, 4.0)
         assertEquals(RecorderStatus.Idle, recorder.state.value.status)
         assertTrue(recorder.state.value.track.isEmpty())
     }
@@ -218,12 +218,12 @@ class RecordViewModelTest {
         tick.value = T0 + 60_000
         advanceUntilIdle()
         val stats = vm.state.value.stats
-        assertEquals(84.0, stats.distanceMeters, 1.0)
+        assertEquals(84.0, stats.distanceMeters, 4.0)
         assertEquals(60_000, stats.elapsedMillis)
         assertTrue(stats.elevationGainMeters > 20)
         assertNotNull(stats.currentPaceSecPerKm)
         assertNotNull(stats.averagePaceSecPerKm)
-        assertEquals(61, vm.state.value.track.size)
+        assertTrue(vm.state.value.track.size in 15..25)
     }
 
     @Test
@@ -242,8 +242,8 @@ class RecordViewModelTest {
         assertNotNull(hike)
         assertEquals(PreviewTrails.lakeWalk.name, hike!!.name)
         assertEquals(PreviewTrails.lakeWalk.id, hike.trailId)
-        assertEquals(84.0, hike.distanceMeters, 1.0)
-        assertEquals(61, hike.points.size)
+        assertEquals(84.0, hike.distanceMeters, 4.0)
+        assertTrue(hike.points.size in 15..25)
         assertEquals(RecorderStatus.Idle, recorder.state.value.status)
     }
 

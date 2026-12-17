@@ -22,14 +22,16 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.HourglassBottom
+import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -45,6 +47,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.switchback.core.designsystem.component.EmptyState
+import app.switchback.core.designsystem.component.PrimaryButton
+import app.switchback.core.designsystem.component.SecondaryButton
+import app.switchback.core.designsystem.component.StatGrid
+import app.switchback.core.designsystem.component.StatItem
+import app.switchback.core.designsystem.theme.SwitchbackTheme
 import app.switchback.core.designsystem.component.SectionHeader
 import app.switchback.core.map.TrailMap
 import app.switchback.core.model.Format
@@ -64,7 +71,8 @@ fun HikeSummaryScreen(
     callbacks: SummaryCallbacks,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+      Box(Modifier.fillMaxSize()) {
         when (state) {
             SummaryUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
             SummaryUiState.NotFound -> {
@@ -78,6 +86,7 @@ fun HikeSummaryScreen(
             }
             is SummaryUiState.Content -> SummaryContent(state, callbacks)
         }
+    }
     }
 }
 
@@ -111,8 +120,8 @@ private fun SummaryContent(state: SummaryUiState.Content, callbacks: SummaryCall
 
         // Celebration banner overlapping the map.
         Surface(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 0.dp),
-            shape = RoundedCornerShape(24.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp),
+            shape = SwitchbackTheme.shapes.card,
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
@@ -138,18 +147,18 @@ private fun SummaryContent(state: SummaryUiState.Content, callbacks: SummaryCall
                 Text(
                     Format.distance(hike.distanceMeters, state.units),
                     modifier = Modifier.testTag("summary_distance"),
-                    style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum", fontWeight = FontWeight.Bold),
+                    style = SwitchbackTheme.stats.hero,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BigStat("Moving time", Format.durationMillis(hike.movingMillis), Modifier.weight(1f))
-                BigStat("Total time", Format.durationMillis(state.totalMillis), Modifier.weight(1f))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                BigStat("Climb", "+" + Format.elevation(hike.elevationGainMeters, state.units), Modifier.weight(1f))
-                BigStat("Average pace", Pace.format(state.averagePaceSecPerKm, state.units), Modifier.weight(1f))
-            }
+            StatGrid(
+                listOf(
+                    StatItem("Moving time", Format.durationMillis(hike.movingMillis), Icons.Filled.Timer),
+                    StatItem("Total time", Format.durationMillis(state.totalMillis), Icons.Filled.HourglassBottom),
+                    StatItem("Climb", "+" + Format.elevation(hike.elevationGainMeters, state.units), Icons.Filled.Landscape),
+                    StatItem("Average pace", Pace.format(state.averagePaceSecPerKm, state.units), Icons.Filled.Speed),
+                ),
+            )
         }
 
         if (state.elevation.size >= 2) {
@@ -165,19 +174,10 @@ private fun SummaryContent(state: SummaryUiState.Content, callbacks: SummaryCall
             Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Button(onClick = callbacks.onShare, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Icon(Icons.Filled.Share, contentDescription = null)
-                Text("Share summary", Modifier.padding(start = 8.dp))
-            }
+            PrimaryButton("Share summary", callbacks.onShare, Modifier.fillMaxWidth().height(52.dp), icon = Icons.Filled.Share)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { renaming = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.Edit, contentDescription = null, Modifier.size(18.dp))
-                    Text("Rename", Modifier.padding(start = 8.dp))
-                }
-                OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.Delete, contentDescription = null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.error)
-                    Text("Delete", Modifier.padding(start = 8.dp), color = MaterialTheme.colorScheme.error)
-                }
+                SecondaryButton("Rename", { renaming = true }, Modifier.weight(1f), icon = Icons.Filled.Edit)
+                SecondaryButton("Delete", { confirmDelete = true }, Modifier.weight(1f), icon = Icons.Filled.Delete)
             }
         }
     }
@@ -223,15 +223,3 @@ private fun SummaryContent(state: SummaryUiState.Content, callbacks: SummaryCall
     }
 }
 
-@Composable
-private fun BigStat(label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(modifier, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
-        Column(Modifier.padding(16.dp)) {
-            Text(
-                value,
-                style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum", fontWeight = FontWeight.SemiBold),
-            )
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}

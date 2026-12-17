@@ -24,6 +24,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.Surface
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -67,7 +68,8 @@ fun SavedScreen(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+      Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Text(
                 "Saved",
@@ -95,6 +97,7 @@ fun SavedScreen(
             }
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).padding(16.dp))
+    }
     }
 }
 
@@ -165,6 +168,7 @@ private fun HistoryList(state: SavedUiState, callbacks: SavedCallbacks) {
 private fun TotalsCard(totals: LifetimeTotals, units: Units) {
     Card(
         Modifier.fillMaxWidth(),
+        shape = SwitchbackTheme.shapes.card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -188,8 +192,7 @@ private fun Total(label: String, value: String) {
     Column {
         Text(
             value,
-            style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
-            fontWeight = FontWeight.Bold,
+            style = SwitchbackTheme.stats.medium,
             color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
@@ -201,8 +204,8 @@ private fun HikeRowCard(row: HikeRow, units: Units, onClick: () -> Unit) {
     val hike = row.hike
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = SwitchbackTheme.shapes.tile,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             TrackThumbnail(hike.points, Modifier.size(72.dp))
@@ -215,7 +218,7 @@ private fun HikeRowCard(row: HikeRow, units: Units, onClick: () -> Unit) {
                         Format.durationMillis(hike.movingMillis),
                         "+" + Format.elevation(hike.elevationGainMeters, units),
                     ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+                    style = SwitchbackTheme.stats.small,
                 )
             }
         }
