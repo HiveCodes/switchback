@@ -59,6 +59,9 @@ final class HikeStore {
 @Observable
 final class Router {
     enum Tab: Hashable { case explore, map, record, saved }
+    enum SavedSection: String, CaseIterable { case saved = "Saved", history = "History" }
     var tab: Tab = .explore
+    /// Which list the Saved tab shows; a newly saved hike opens History.
+    var savedSection: SavedSection = .saved
     var pendingRecordingTrail: Trail?
 }

@@ -45,14 +45,27 @@ struct OnboardingView: View {
                     .tag(index)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .never))
+            // The system page dots are white and vanish on the light background, so draw our own.
+            .tabViewStyle(.page(indexDisplayMode: .never))
 
-            HStack {
-                Button("Skip", action: onFinish)
-                    .foregroundStyle(Theme.inkMuted)
-                    .opacity(page == pages.count - 1 ? 0 : 1)
-                Spacer()
+            ZStack {
+                HStack(spacing: Theme.Spacing.s) {
+                    ForEach(pages.indices, id: \.self) { index in
+                        Capsule()
+                            .fill(index == page ? Theme.pine : Theme.outline)
+                            .frame(width: index == page ? 22 : 8, height: 8)
+                    }
+                }
+                .animation(.snappy, value: page)
+                .accessibilityElement()
+                .accessibilityLabel("Page \(page + 1) of \(pages.count)")
+                HStack {
+                    Button("Skip", action: onFinish)
+                        .foregroundStyle(Theme.inkMuted)
+                        .opacity(page == pages.count - 1 ? 0 : 1)
+                        .disabled(page == pages.count - 1)
+                    Spacer()
+                }
             }
             .padding(.horizontal, Theme.Spacing.l)
             Button(page == pages.count - 1 ? "Get started" : "Next") {

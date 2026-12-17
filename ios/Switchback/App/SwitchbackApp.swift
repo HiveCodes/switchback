@@ -33,7 +33,22 @@ struct SwitchbackApp: App {
             .environment(recorder)
             .environment(router)
             .tint(Theme.pine)
+            .preferredColorScheme(Self.forcedColorScheme)
         }
+    }
+
+    /// Debug builds accept `-SwitchbackAppearance dark|light` as a launch argument so screenshots
+    /// and UI checks can cover both appearances without changing the device setting.
+    static var forcedColorScheme: ColorScheme? {
+        #if DEBUG
+        switch UserDefaults.standard.string(forKey: "SwitchbackAppearance") {
+        case "dark": return .dark
+        case "light": return .light
+        default: return nil
+        }
+        #else
+        return nil
+        #endif
     }
 }
 

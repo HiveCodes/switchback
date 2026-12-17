@@ -5,24 +5,23 @@ struct SavedView: View {
     @Environment(TrailStore.self) private var store
     @Environment(SavedStore.self) private var saved
     @Environment(HikeStore.self) private var hikes
-    @State private var section = Section.saved
-
-    enum Section: String, CaseIterable { case saved = "Saved", history = "History" }
+    @Environment(Router.self) private var router
 
     private var savedTrails: [Trail] { saved.ids.compactMap(store.trail(id:)) }
 
     var body: some View {
+        @Bindable var router = router
         NavigationStack {
             VStack(spacing: 0) {
-                Picker("Section", selection: $section) {
-                    ForEach(Section.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                Picker("Section", selection: $router.savedSection) {
+                    ForEach(Router.SavedSection.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .padding(Theme.Spacing.m)
 
                 ScrollView {
                     LazyVStack(spacing: Theme.Spacing.m) {
-                        switch section {
+                        switch router.savedSection {
                         case .saved: savedList
                         case .history: historyList
                         }

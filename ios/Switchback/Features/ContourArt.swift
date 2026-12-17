@@ -98,6 +98,8 @@ struct ContourArt: View {
     var path: [Coordinate] = []
     var levels = 10
     var showsTrail = true
+    /// Extra room kept clear above the trail, e.g. when the art runs under the status bar.
+    var trailTopInset: CGFloat = 0
 
     var body: some View {
         Canvas { ctx, size in
@@ -129,7 +131,8 @@ struct ContourArt: View {
         let lngScale = cos(midLat * .pi / 180)
         let w = max((maxLng - minLng) * lngScale, 1e-9), h = max(maxLat - minLat, 1e-9)
         let inset = min(size.width, size.height) * 0.18
-        let box = CGRect(x: inset, y: inset, width: size.width - 2 * inset, height: size.height - 2 * inset)
+        let box = CGRect(x: inset, y: inset + trailTopInset,
+                         width: size.width - 2 * inset, height: max(size.height - 2 * inset - trailTopInset, 1))
         let scale = min(box.width / w, box.height / h)
         let ox = box.midX - w * scale / 2, oy = box.midY - h * scale / 2
         func pt(_ c: Coordinate) -> CGPoint {

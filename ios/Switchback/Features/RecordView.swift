@@ -30,6 +30,7 @@ struct RecordView: View {
                         hikes.add(saved)
                         recorder.discard()
                         showSummary = false
+                        router.savedSection = .history
                         router.tab = .saved
                     } onDiscard: {
                         recorder.discard()
@@ -191,7 +192,9 @@ struct HikeSummarySheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.l) {
-                    TextField("Name", text: $name).font(.title2.bold()).textFieldStyle(.roundedBorder)
+                    TextField("Name", text: $name).font(.title2.bold()).foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.m).padding(.vertical, Theme.Spacing.s + 4)
+                        .cardStyle()
                     LiveTrackView(points: hike.points, reference: []).frame(height: 200).cardStyle()
                     Grid(horizontalSpacing: Theme.Spacing.m, verticalSpacing: Theme.Spacing.m) {
                         GridRow {

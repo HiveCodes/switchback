@@ -6,15 +6,30 @@ import SwitchbackKit
 /// Map tab: every trail drawn on an open vector map, coloured by difficulty. Tap a line to select it.
 struct MapScreen: View {
     @Environment(TrailStore.self) private var store
+    @Environment(LocationService.self) private var location
     @State private var selectedID: String?
     @State private var detail: Trail?
+    @State private var region: String?
 
     private var selected: Trail? { selectedID.flatMap(store.trail(id:)) }
+
+    /// Regions in dataset order. The trails span several continents, so the map frames one region at a time.
+    private var regions: [String] {
+        var seen = Set<String>()
+        return store.trails.map(\.region).filter { seen.insert($0).inserted }
+    }
+
+    /// The region nearest the user when we know where they are, otherwise the first one.
+    private var defaultRegion: String? {
+        guard let here = location.coordinate else { return regions.first }
+        return store.trails.min { Geo.distance(here, $0.trailhead) < Geo.distance(here, $1.trailhead) }?.region
+    }
 
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                TrailMapView(trails: store.trails, selectedID: $selectedID)
+                TrailMapView(trails: store.trails, focusRegion: region ?? defaultRegion,
+                             showsUserLocation: location.isAuthorized, selectedID: $selectedID)
                     .ignoresSafeArea(edges: .top)
                     .accessibilityIdentifier("trailMap")
 
@@ -28,17 +43,51 @@ struct MapScreen: View {
                 .padding(Theme.Spacing.m)
             }
             .animation(.snappy, value: selectedID)
-            .overlay(alignment: .topLeading) {
-                Text(MapAttribution.text)
-                    .font(.caption2)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.leading, Theme.Spacing.s).padding(.top, 4)
+            .overlay(alignment: .top) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .top) {
+                        regionMenu
+                        Spacer(minLength: Theme.Spacing.s)
+                        legend
+                    }
+                    Text(MapAttribution.text)
+                        .font(.caption2)
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(.ultraThinMaterial, in: Capsule())
+                }
+                .padding(.horizontal, Theme.Spacing.s).padding(.top, 4)
             }
-            .overlay(alignment: .topTrailing) { legend }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $detail) { TrailDetailView(trail: $0) }
         }
+    }
+
+    private var regionMenu: some View {
+        Menu {
+            ForEach(regions, id: \.self) { r in
+                Button { selectedID = nil; region = r } label: {
+                    if r == (region ?? defaultRegion) { Label(r, systemImage: "checkmark") } else { Text(r) }
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "mountain.2.fill").foregroundStyle(Theme.pine)
+                Text(Self.shortName(region ?? defaultRegion ?? "Trails")).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(.regularMaterial, in: Capsule())
+        }
+        .accessibilityLabel("Region")
+        .accessibilityIdentifier("regionMenu")
+    }
+
+    /// "Marin and the Bay Area, California" -> "Marin and the Bay Area".
+    static func shortName(_ region: String) -> String {
+        region.split(separator: ",").first.map(String.init) ?? region
     }
 
     private var legend: some View {
@@ -46,13 +95,12 @@ struct MapScreen: View {
             ForEach(Difficulty.allCases) { d in
                 HStack(spacing: 4) {
                     Circle().fill(Theme.difficulty(d)).frame(width: 8, height: 8)
-                    Text(d.label).font(.caption2.weight(.medium))
+                    Text(d.label).font(.caption2.weight(.medium)).foregroundStyle(Theme.ink)
                 }
             }
         }
-        .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(.ultraThinMaterial, in: Capsule())
-        .padding(.trailing, Theme.Spacing.s).padding(.top, 30)
+        .padding(.horizontal, 10).padding(.vertical, 9)
+        .background(.regularMaterial, in: Capsule())
     }
 }
 
@@ -86,18 +134,26 @@ struct MapCard: View {
 
 /// MapLibre Native wrapped for SwiftUI. Trails are one GeoJSON source with a line layer per difficulty.
 struct TrailMapView: UIViewRepresentable {
-    static let styleURL = URL(string: "https://tiles.openfreemap.org/styles/liberty")!
+    // Keyless OpenFreeMap styles: a light and a dark base map.
+    static let lightStyleURL = URL(string: "https://tiles.openfreemap.org/styles/liberty")!
+    static let darkStyleURL = URL(string: "https://tiles.openfreemap.org/styles/dark")!
+    static func styleURL(dark: Bool) -> URL { dark ? darkStyleURL : lightStyleURL }
 
     let trails: [Trail]
+    /// Region whose trails the camera frames; changing it moves the camera.
+    var focusRegion: String?
+    var showsUserLocation = false
     @Binding var selectedID: String?
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> MLNMapView {
-        let map = MLNMapView(frame: .zero, styleURL: Self.styleURL)
+        let dark = context.environment.colorScheme == .dark
+        let map = MLNMapView(frame: .zero, styleURL: Self.styleURL(dark: dark))
+        context.coordinator.dark = dark
         map.delegate = context.coordinator
         map.automaticallyAdjustsContentInset = false
-        map.showsUserLocation = true
+        map.showsUserLocation = showsUserLocation
         map.logoView.isHidden = false
         map.attributionButton.tintColor = UIColor(named: "Pine")
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
@@ -111,6 +167,16 @@ struct TrailMapView: UIViewRepresentable {
 
     func updateUIView(_ map: MLNMapView, context: Context) {
         context.coordinator.parent = self
+        let dark = context.environment.colorScheme == .dark
+        if dark != context.coordinator.dark {
+            // Appearance changed: swap the base map. Trail layers are re-added when the new style loads.
+            context.coordinator.dark = dark
+            context.coordinator.styleWillChange()
+            map.styleURL = Self.styleURL(dark: dark)
+        }
+        // Only show the user's position once they have granted access; never prompt from the map.
+        if map.showsUserLocation != showsUserLocation { map.showsUserLocation = showsUserLocation }
+        context.coordinator.applyFocus()
         context.coordinator.applySelection()
     }
 
@@ -118,14 +184,17 @@ struct TrailMapView: UIViewRepresentable {
         static let sourceID = "trails"
         static let selectedLayerID = "trails-selected"
         var parent: TrailMapView
+        var dark = false
         weak var map: MLNMapView?
         private var styleLoaded = false
-        private var didFitAll = false
+        private var lastFocusedRegion: String??
         private var lastAppliedSelection: String??
 
         init(_ parent: TrailMapView) { self.parent = parent }
 
         private var layerIDs: [String] { Difficulty.allCases.map { "trails-\($0.rawValue)" } + [Self.selectedLayerID] }
+
+        func styleWillChange() { styleLoaded = false }
 
         func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
             styleLoaded = true
@@ -139,12 +208,11 @@ struct TrailMapView: UIViewRepresentable {
             let source = MLNShapeSource(identifier: Self.sourceID, features: features, options: nil)
             style.addSource(source)
 
-            let dark = mapView.traitCollection.userInterfaceStyle == .dark
             // Add above the road labels' base so lines stay readable; the style's symbol layers remain on top.
             for d in Difficulty.allCases {
                 let casing = MLNLineStyleLayer(identifier: "casing-\(d.rawValue)", source: source)
                 casing.predicate = NSPredicate(format: "difficulty == %@", d.rawValue)
-                casing.lineColor = NSExpression(forConstantValue: UIColor.white.withAlphaComponent(0.9))
+                casing.lineColor = NSExpression(forConstantValue: dark ? UIColor.black.withAlphaComponent(0.6) : UIColor.white.withAlphaComponent(0.9))
                 casing.lineWidth = NSExpression(forConstantValue: 6)
                 casing.lineCap = NSExpression(forConstantValue: "round")
                 casing.lineJoin = NSExpression(forConstantValue: "round")
@@ -165,7 +233,7 @@ struct TrailMapView: UIViewRepresentable {
             selected.lineJoin = NSExpression(forConstantValue: "round")
             style.addLayer(selected)
 
-            if !didFitAll { fitAll(animated: false); didFitAll = true }
+            applyFocus(animated: false)
             lastAppliedSelection = nil
             applySelection()
         }
@@ -187,14 +255,22 @@ struct TrailMapView: UIViewRepresentable {
                                        ne: CLLocationCoordinate2D(latitude: maxLat, longitude: maxLng))
         }
 
-        private func fitAll(animated: Bool) {
-            guard let map, let b = bounds(of: parent.trails.flatMap(\.path)) else { return }
-            map.setVisibleCoordinateBounds(b, edgePadding: UIEdgeInsets(top: 90, left: 40, bottom: 120, right: 40), animated: animated)
+        /// Frames every trail in the focused region (or all trails when there is no region).
+        func applyFocus(animated: Bool = true) {
+            guard styleLoaded, let map else { return }
+            let region = parent.focusRegion
+            if let last = lastFocusedRegion, last == region { return }
+            lastFocusedRegion = .some(region)
+            let trails = region.map { r in parent.trails.filter { $0.region == r } } ?? parent.trails
+            guard let b = bounds(of: trails.flatMap(\.path)) else { return }
+            map.setVisibleCoordinateBounds(b, edgePadding: UIEdgeInsets(top: 130, left: 40, bottom: 120, right: 40),
+                                           animated: animated, completionHandler: nil)
         }
 
         private func fit(_ trail: Trail) {
             guard let map, let b = bounds(of: trail.path) else { return }
-            map.setVisibleCoordinateBounds(b, edgePadding: UIEdgeInsets(top: 90, left: 50, bottom: 250, right: 50), animated: true)
+            map.setVisibleCoordinateBounds(b, edgePadding: UIEdgeInsets(top: 130, left: 50, bottom: 250, right: 50),
+                                           animated: true, completionHandler: nil)
         }
 
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {

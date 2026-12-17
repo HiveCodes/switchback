@@ -31,3 +31,7 @@ __pycache__/
 .DS_Store
 .build/
 .swiftpm/
+
+# Revyl local session state (config.yaml is committed)
+.revyl/*
+!.revyl/config.yaml

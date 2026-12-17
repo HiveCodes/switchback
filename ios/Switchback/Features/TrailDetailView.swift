@@ -12,8 +12,9 @@ struct TrailDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.l) {
-                ContourArt(seed: trail.id, path: trail.path, levels: 12)
-                    .frame(height: 260)
+                // Runs under the status bar and floating buttons, so keep the trail clear of them.
+                ContourArt(seed: trail.id, path: trail.path, levels: 12, trailTopInset: 70)
+                    .frame(height: 300)
                     .overlay(alignment: .bottomLeading) {
                         DifficultyBadge(difficulty: trail.difficulty).padding(Theme.Spacing.m)
                     }

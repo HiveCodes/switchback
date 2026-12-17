@@ -1,0 +1,578 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F5B6666928C1364392DB002 /* TrailDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED96975850C7B9DA6F6D7E5B /* TrailDetailView.swift */; };
+		4054CD54094CD25D719583F7 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F88C4C9716A1F3E3CB672C /* OnboardingView.swift */; };
+		4FE91C1CF5D1D84FB9524613 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCD83AA3703B113074E3306 /* ExploreView.swift */; };
+		5936C6F0BCEB526A912E5FE9 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4BD9DE0B67B3BF2968189C3 /* LocationService.swift */; };
+		626D185A00DAD4C75522C5F8 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = B141F28F9A4E66C6D0C330E5 /* Stores.swift */; };
+		6424A8A2D1A33D9380E40F4E /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE6730C03E33228D1FB4AA3 /* Recorder.swift */; };
+		6AA18E8C4EF11077D0ECE314 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF624230EDED63B5FC238A8 /* FilterSheet.swift */; };
+		739C0B01FCCFD7784DC49DE2 /* SwitchbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E71EE04115F163C803358299 /* SwitchbackTests.swift */; };
+		75E8E320BBEF48DF7F2F2285 /* RecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A1845FA1CDE9932075869E /* RecordView.swift */; };
+		77B96903B5375ECB5C6DB41C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FBD717290590E4C674B43A /* Theme.swift */; };
+		7B3CC1EEA539862FB23B9CFF /* SwitchbackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4641007C69896295A2B3EEB7 /* SwitchbackApp.swift */; };
+		80127FBD13BFAE6A8464B35C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 21D721580CA4423A487C8F40 /* Assets.xcassets */; };
+		909E3A3AD280EEE400AF711B /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B11A8CFD2AA76345EE360DE /* SavedView.swift */; };
+		AA75F7339074ADCDC501C9C1 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = 191AA85DCE741DE58B419F91 /* MapLibre */; };
+		C83BAF5A44DA731C837A7539 /* TrailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4DAF61C79C484C6F2B20B3C /* TrailStore.swift */; };
+		E33BC7E89EED3A390EF22152 /* MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5EFA91B0BFE8ED58D49CAEA /* MapScreen.swift */; };
+		E430DD5DB1D4640D53FABDAF /* SwitchbackKit in Frameworks */ = {isa = PBXBuildFile; productRef = CA2CA81D41CCDFC25F4C1E31 /* SwitchbackKit */; };
+		E48191D08B8EAEF59D1269E4 /* trails.json in Resources */ = {isa = PBXBuildFile; fileRef = 1818443CE53D69E0857B5468 /* trails.json */; };
+		E9AC746D442616D5B5537861 /* ContourArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A80D4AB4C13F27CD3490797 /* ContourArt.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		56894530F66CBC47BE4CA259 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DE07702FED96B256C363E978 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 914E56A6686FDB696B26556D;
+			remoteInfo = Switchback;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1818443CE53D69E0857B5468 /* trails.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = trails.json; path = ../data/bundle/trails.json; sourceTree = "<group>"; };
+		1B11A8CFD2AA76345EE360DE /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
+		21D721580CA4423A487C8F40 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3BCD83AA3703B113074E3306 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		4641007C69896295A2B3EEB7 /* SwitchbackApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchbackApp.swift; sourceTree = "<group>"; };
+		4BE6730C03E33228D1FB4AA3 /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		53F88C4C9716A1F3E3CB672C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		7A80D4AB4C13F27CD3490797 /* ContourArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContourArt.swift; sourceTree = "<group>"; };
+		83A1845FA1CDE9932075869E /* RecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordView.swift; sourceTree = "<group>"; };
+		A32A7DA1467913759E7FF200 /* SwitchbackKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwitchbackKit; path = SwitchbackKit; sourceTree = SOURCE_ROOT; };
+		A4DAF61C79C484C6F2B20B3C /* TrailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailStore.swift; sourceTree = "<group>"; };
+		AE859F2D35830DCE3633D97A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B141F28F9A4E66C6D0C330E5 /* Stores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores.swift; sourceTree = "<group>"; };
+		BAF624230EDED63B5FC238A8 /* FilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterSheet.swift; sourceTree = "<group>"; };
+		C0FBD717290590E4C674B43A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		D441C3229B8C7F52C574E608 /* Switchback.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Switchback.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4BD9DE0B67B3BF2968189C3 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		D5EFA91B0BFE8ED58D49CAEA /* MapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapScreen.swift; sourceTree = "<group>"; };
+		E4982017703607F7DAC24987 /* SwitchbackTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SwitchbackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E71EE04115F163C803358299 /* SwitchbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchbackTests.swift; sourceTree = "<group>"; };
+		ED96975850C7B9DA6F6D7E5B /* TrailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		73AE829DF76D46BD4898E2C6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E430DD5DB1D4640D53FABDAF /* SwitchbackKit in Frameworks */,
+				AA75F7339074ADCDC501C9C1 /* MapLibre in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		072CD30F69AA19DCBE959E71 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				D4BD9DE0B67B3BF2968189C3 /* LocationService.swift */,
+				4BE6730C03E33228D1FB4AA3 /* Recorder.swift */,
+				B141F28F9A4E66C6D0C330E5 /* Stores.swift */,
+				A4DAF61C79C484C6F2B20B3C /* TrailStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		1A47BFCAD63CE9993702EB5A = {
+			isa = PBXGroup;
+			children = (
+				3A60347EECF105FBADEA2170 /* Data */,
+				C6F8B54772ECBAEDF62FD7FC /* Packages */,
+				BFF64BA787031855DB1D6B31 /* Switchback */,
+				DD6525C6D92DF263F68DD49E /* SwitchbackTests */,
+				96AB14CDB183A3BF517B424E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		24B503CC3ECDBD97A23B8BD9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				21D721580CA4423A487C8F40 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3A60347EECF105FBADEA2170 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				1818443CE53D69E0857B5468 /* trails.json */,
+			);
+			name = Data;
+			sourceTree = "<group>";
+		};
+		63A8D113E297A678448B8F71 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4641007C69896295A2B3EEB7 /* SwitchbackApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		73EF87F2EC43852C9F791DD0 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				C0FBD717290590E4C674B43A /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		96AB14CDB183A3BF517B424E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D441C3229B8C7F52C574E608 /* Switchback.app */,
+				E4982017703607F7DAC24987 /* SwitchbackTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BFF64BA787031855DB1D6B31 /* Switchback */ = {
+			isa = PBXGroup;
+			children = (
+				AE859F2D35830DCE3633D97A /* Info.plist */,
+				63A8D113E297A678448B8F71 /* App */,
+				072CD30F69AA19DCBE959E71 /* Data */,
+				D6210E88ECE7114F71D217DA /* Features */,
+				24B503CC3ECDBD97A23B8BD9 /* Resources */,
+				73EF87F2EC43852C9F791DD0 /* Theme */,
+			);
+			path = Switchback;
+			sourceTree = "<group>";
+		};
+		C6F8B54772ECBAEDF62FD7FC /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A32A7DA1467913759E7FF200 /* SwitchbackKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		D6210E88ECE7114F71D217DA /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7A80D4AB4C13F27CD3490797 /* ContourArt.swift */,
+				3BCD83AA3703B113074E3306 /* ExploreView.swift */,
+				BAF624230EDED63B5FC238A8 /* FilterSheet.swift */,
+				D5EFA91B0BFE8ED58D49CAEA /* MapScreen.swift */,
+				53F88C4C9716A1F3E3CB672C /* OnboardingView.swift */,
+				83A1845FA1CDE9932075869E /* RecordView.swift */,
+				1B11A8CFD2AA76345EE360DE /* SavedView.swift */,
+				ED96975850C7B9DA6F6D7E5B /* TrailDetailView.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		DD6525C6D92DF263F68DD49E /* SwitchbackTests */ = {
+			isa = PBXGroup;
+			children = (
+				E71EE04115F163C803358299 /* SwitchbackTests.swift */,
+			);
+			path = SwitchbackTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5614FD2ABC1151CF6E5A2214 /* SwitchbackTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 862C6D491FD58C7B16618054 /* Build configuration list for PBXNativeTarget "SwitchbackTests" */;
+			buildPhases = (
+				B309D258BDF61B9D440AE2BB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5F7E6C5AB6FFBE8CE145CBDB /* PBXTargetDependency */,
+			);
+			name = SwitchbackTests;
+			packageProductDependencies = (
+			);
+			productName = SwitchbackTests;
+			productReference = E4982017703607F7DAC24987 /* SwitchbackTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		914E56A6686FDB696B26556D /* Switchback */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0325414E86D58B290E3FEDDE /* Build configuration list for PBXNativeTarget "Switchback" */;
+			buildPhases = (
+				27BE528ED3E2CDEFB5A12E6F /* Sources */,
+				D93BBAF86235366E4B1B9584 /* Resources */,
+				73AE829DF76D46BD4898E2C6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Switchback;
+			packageProductDependencies = (
+				CA2CA81D41CCDFC25F4C1E31 /* SwitchbackKit */,
+				191AA85DCE741DE58B419F91 /* MapLibre */,
+			);
+			productName = Switchback;
+			productReference = D441C3229B8C7F52C574E608 /* Switchback.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DE07702FED96B256C363E978 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					914E56A6686FDB696B26556D = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8D7D9FB38CCC327D4C57F737 /* Build configuration list for PBXProject "Switchback" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1A47BFCAD63CE9993702EB5A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4BEEAC4F86B8D6912B82CE9E /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
+				A047B7DB206819092D3177DF /* XCLocalSwiftPackageReference "SwitchbackKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 96AB14CDB183A3BF517B424E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				914E56A6686FDB696B26556D /* Switchback */,
+				5614FD2ABC1151CF6E5A2214 /* SwitchbackTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D93BBAF86235366E4B1B9584 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80127FBD13BFAE6A8464B35C /* Assets.xcassets in Resources */,
+				E48191D08B8EAEF59D1269E4 /* trails.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		27BE528ED3E2CDEFB5A12E6F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9AC746D442616D5B5537861 /* ContourArt.swift in Sources */,
+				4FE91C1CF5D1D84FB9524613 /* ExploreView.swift in Sources */,
+				6AA18E8C4EF11077D0ECE314 /* FilterSheet.swift in Sources */,
+				5936C6F0BCEB526A912E5FE9 /* LocationService.swift in Sources */,
+				E33BC7E89EED3A390EF22152 /* MapScreen.swift in Sources */,
+				4054CD54094CD25D719583F7 /* OnboardingView.swift in Sources */,
+				75E8E320BBEF48DF7F2F2285 /* RecordView.swift in Sources */,
+				6424A8A2D1A33D9380E40F4E /* Recorder.swift in Sources */,
+				909E3A3AD280EEE400AF711B /* SavedView.swift in Sources */,
+				626D185A00DAD4C75522C5F8 /* Stores.swift in Sources */,
+				7B3CC1EEA539862FB23B9CFF /* SwitchbackApp.swift in Sources */,
+				77B96903B5375ECB5C6DB41C /* Theme.swift in Sources */,
+				0F5B6666928C1364392DB002 /* TrailDetailView.swift in Sources */,
+				C83BAF5A44DA731C837A7539 /* TrailStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B309D258BDF61B9D440AE2BB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				739C0B01FCCFD7784DC49DE2 /* SwitchbackTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5F7E6C5AB6FFBE8CE145CBDB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 914E56A6686FDB696B26556D /* Switchback */;
+			targetProxy = 56894530F66CBC47BE4CA259 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00094A9118A7918ABAE416C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		31F67647F948F370753C825A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3F4A99E04FD5D90D1784774E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.switchback.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Switchback.app/Switchback";
+			};
+			name = Release;
+		};
+		7D3C22DDD69FD4897BFE11C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Switchback/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.switchback.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B2BA1C939CBD8EF8D3C3D4CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.switchback.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Switchback.app/Switchback";
+			};
+			name = Debug;
+		};
+		CB8CD6DEA79A0350A3F7846D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Switchback/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.switchback.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0325414E86D58B290E3FEDDE /* Build configuration list for PBXNativeTarget "Switchback" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB8CD6DEA79A0350A3F7846D /* Debug */,
+				7D3C22DDD69FD4897BFE11C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		862C6D491FD58C7B16618054 /* Build configuration list for PBXNativeTarget "SwitchbackTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2BA1C939CBD8EF8D3C3D4CB /* Debug */,
+				3F4A99E04FD5D90D1784774E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8D7D9FB38CCC327D4C57F737 /* Build configuration list for PBXProject "Switchback" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00094A9118A7918ABAE416C2 /* Debug */,
+				31F67647F948F370753C825A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A047B7DB206819092D3177DF /* XCLocalSwiftPackageReference "SwitchbackKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SwitchbackKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4BEEAC4F86B8D6912B82CE9E /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maplibre/maplibre-gl-native-distribution";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		191AA85DCE741DE58B419F91 /* MapLibre */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BEEAC4F86B8D6912B82CE9E /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */;
+			productName = MapLibre;
+		};
+		CA2CA81D41CCDFC25F4C1E31 /* SwitchbackKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwitchbackKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DE07702FED96B256C363E978 /* Project object */;
+}

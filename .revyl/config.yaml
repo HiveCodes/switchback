@@ -11,8 +11,14 @@ build:
         image: ios-macos-26-xcode-26.5
         timeout_seconds: 3600
         build_commands:
-          - name: Generate Xcode project
-            run: cd ios && xcodegen generate && echo XCODEPROJ-BEGIN && tar czf - Switchback.xcodeproj Switchback/Info.plist | base64 && echo XCODEPROJ-END
+          - name: Check the committed Xcode project matches project.yml
+            run: >-
+              cd ios && cp -R Switchback.xcodeproj /tmp/committed.xcodeproj && cp Switchback/Info.plist /tmp/committed-Info.plist &&
+              xcodegen generate &&
+              diff -u /tmp/committed.xcodeproj/project.pbxproj Switchback.xcodeproj/project.pbxproj &&
+              diff -ru /tmp/committed.xcodeproj/xcshareddata Switchback.xcodeproj/xcshareddata &&
+              diff -u /tmp/committed-Info.plist Switchback/Info.plist &&
+              echo "Xcode project is up to date"
           - name: Test SwitchbackKit
             run: cd ios/SwitchbackKit && swift test
           - name: Build app
@@ -21,6 +27,8 @@ build:
               xcodebuild -project ios/Switchback.xcodeproj -scheme Switchback -configuration Debug
               -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
               -derivedDataPath build build 2>&1 | grep -E 'error:|warning:|BUILD' | grep -v 'appintentsmetadataprocessor' | sort -u
+          - name: Show resolved Swift packages
+            run: cat ios/Switchback.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
           - name: Test app
             run: >-
               set -o pipefail &&
