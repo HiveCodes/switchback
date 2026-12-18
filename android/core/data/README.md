@@ -11,7 +11,7 @@ bounding boxes, and answers everything from memory.
 
 The idea comes from the `jamra/s2db` engine, which stores objects under the key
 `cell_id ‖ object_id` in a sorted store so that a region query turns into a few range scans.
-This is a small in-memory version of that idea. **No code was copied from s2db.**
+This is a small in-memory version of that idea. **No code was copied from s2db.** (s2db is now MIT-licensed, © 2026 Jacob Amrany; reused code would need to keep that notice.)
 
 * **Build** (`TrailSpatialIndex`): each trail's trailhead and path are densified to at most 250 m
   between points. Every point becomes `(S2 cell id at level 13, trail index)`, level 13 cells being
