@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Switchback · Find your next trail</title>
+  <meta name="description" content="Open-source trail discovery: 60 real trails from OpenStreetMap with maps, elevation profiles and honest stats.">
+  <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/">
+      <img src="logo-mark.svg" alt="" width="28" height="28" class="mark-light">
+      <img src="logo-mark-dark.svg" alt="" width="28" height="28" class="mark-dark">
+      <span>Switchback</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-tab="explore">Explore</a>
+      <a href="#/map" data-tab="map">Map</a>
+    </nav>
+    <a class="gh" href="https://github.com/HiveCodes/switchback" rel="noopener">GitHub</a>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer class="foot" id="foot">
+    Trail data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL).
+    Elevation: Open-Meteo, Copernicus DEM GLO-90. Maps: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, OpenMapTiles.
+    Recording hikes lives in the Android and iOS apps.
+  </footer>
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
