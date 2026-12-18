@@ -5,7 +5,7 @@ details and elevation profile, record your hike with GPS, and keep your favourit
 Android first (Kotlin + Jetpack Compose), with a SwiftUI iOS app reading the same data.
 
 Works offline on first run with a bundled dataset of 60 real trails from OpenStreetMap.
-No accounts, no API keys.
+No accounts, no API keys. **Try it in your browser: https://switchback.hivecodes.app/**
 
 ## Screenshots
 
@@ -160,6 +160,7 @@ android/   Kotlin + Compose app: app/, core/{model,designsystem,data,map}, featu
 ios/       SwiftUI app and the SwitchbackKit core package
 data/      The bundled trail dataset, its schema and attribution
 tools/     The dataset build script
+web/       Static web version (Explore, trail detail, Map), live at switchback.hivecodes.app
 backend/   Optional nearby and search API (the apps don't need it)
 docs/      Screenshots, brand and config notes
 ```
