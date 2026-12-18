@@ -26,6 +26,18 @@ class DeviceLocation(private val context: Context) {
     fun isEnabled(): Boolean = LocationManagerCompat.isLocationEnabled(manager)
 
     /**
+     * The most recent fix the platform already has, without asking for a new one or for
+     * permission. Null when permission was never granted or there is no fix yet.
+     */
+    @SuppressLint("MissingPermission") // checked here and in providers()
+    fun lastKnown(): LatLng? {
+        if (!hasPermission()) return null
+        return providers().mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
+            .maxByOrNull { it.time }
+            ?.toLatLng()
+    }
+
+    /**
      * The last known fix, if any, then every update while collected. Uses GPS when the fine
      * permission was granted and the network provider otherwise.
      */

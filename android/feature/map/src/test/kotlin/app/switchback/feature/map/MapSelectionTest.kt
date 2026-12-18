@@ -41,14 +41,14 @@ class MapSelectionTest {
     private lateinit var viewModel: MapViewModel
     private val opened = mutableListOf<String>()
 
-    // Cards are listed by name: Granite Notch Summit, Kestrel Ridge Loop, Mirror Lake Shore.
+    // The first region's cards are listed by name: Granite Notch Summit, Kestrel Ridge Loop, Mirror Lake Shore.
     private val first = PreviewTrails.summitPush.id
     private val second = PreviewTrails.ridgeLoop.id
 
     @Before
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        viewModel = MapViewModel(InMemoryTrailRepository(), InMemoryPreferencesRepository())
+        viewModel = MapViewModel(InMemoryTrailRepository(MapFixtures.all), InMemoryPreferencesRepository())
         compose.setContent {
             Themed(dark = false) {
                 val state by viewModel.state.collectAsState()
@@ -56,6 +56,7 @@ class MapSelectionTest {
                     state,
                     MapCallbacks(
                         onSelectTrail = viewModel::onSelectTrail,
+                        onSelectRegion = viewModel::onSelectRegion,
                         onOpenTrail = { opened += it },
                     ),
                 )
@@ -90,6 +91,17 @@ class MapSelectionTest {
         viewModel.onSelectTrail(PreviewTrails.lakeWalk.id)
         compose.waitForIdle()
         compose.onNodeWithTag(cardTag(PreviewTrails.lakeWalk.id)).assertIsSelected()
+    }
+
+    @Test
+    fun `picking a region from the menu swaps the cards for that region's trails`() {
+        compose.onNodeWithTag(RegionChipTag).performClick()
+        compose.onNodeWithTag(regionItemTag(MapFixtures.PEAKS)).performClick()
+        compose.waitForIdle()
+
+        assertEquals(MapFixtures.PEAKS, viewModel.state.value.region)
+        compose.onNodeWithTag(cardTag(MapFixtures.peaksRidge.id)).assertExists()
+        compose.onNodeWithTag(cardTag(first)).assertDoesNotExist()
     }
 
     @Test

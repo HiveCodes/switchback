@@ -51,6 +51,7 @@ internal fun cardTag(trailId: String) = "trail-card-$trailId"
 @Composable
 internal fun TrailCarousel(
     trails: List<Trail>,
+    distances: Map<String, Double>,
     selectedId: String?,
     units: Units,
     onSelect: (String?) -> Unit,
@@ -88,6 +89,7 @@ internal fun TrailCarousel(
         MapTrailCard(
             trail = trail,
             units = units,
+            distanceMeters = distances[trail.id],
             selected = trail.id == selectedId,
             onClick = { onOpen(trail.id) },
             modifier = Modifier.fillMaxSize().pageScale(pager, page),
@@ -104,13 +106,14 @@ private fun Modifier.pageScale(pager: PagerState, page: Int) = graphicsLayer {
     alpha = 1f - 0.35f * distance
 }
 
-/** A compact trail summary: artwork, name, area, difficulty and headline stats. */
+/** A compact trail summary: artwork, name, distance away and area, difficulty and headline stats. */
 @Composable
 internal fun MapTrailCard(
     trail: Trail,
     units: Units,
     selected: Boolean,
     onClick: () -> Unit,
+    distanceMeters: Double? = null,
     modifier: Modifier = Modifier,
 ) {
     Surface(
@@ -127,7 +130,7 @@ internal fun MapTrailCard(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(trail.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    trail.region,
+                    listOfNotNull(distanceMeters?.let { Format.distance(it, units) + " away" }, trail.region).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -146,9 +149,18 @@ internal fun MapTrailCard(
     }
 }
 
-/** Shown in place of the carousel when the filters match nothing. */
+/**
+ * Shown in place of the carousel when the filters match nothing in this region. When another
+ * region has matches ([elsewhere]) it offers to go there, otherwise to clear the filters.
+ */
 @Composable
-internal fun NoMatches(hasFilter: Boolean, onClear: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NoMatches(
+    hasFilter: Boolean,
+    elsewhere: String?,
+    onClear: () -> Unit,
+    onShowRegion: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp),
         shape = SwitchbackTheme.shapes.card,
@@ -158,9 +170,17 @@ internal fun NoMatches(hasFilter: Boolean, onClear: () -> Unit, modifier: Modifi
         Row(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("No trails here", style = MaterialTheme.typography.titleMedium)
-                Text("Nothing matches your search or filters.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    elsewhere?.let { "Nothing here matches, but trails in ${regionShortName(it)} do." }
+                        ?: "Nothing matches your search or filters.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            if (hasFilter) TextButton(onClick = onClear) { Text("Clear") }
+            when {
+                elsewhere != null -> TextButton(onClick = { onShowRegion(elsewhere) }) { Text("Show") }
+                hasFilter -> TextButton(onClick = onClear) { Text("Clear") }
+            }
         }
     }
 }
