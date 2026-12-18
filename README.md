@@ -59,7 +59,8 @@ Android screenshots are from a Pixel 8 emulator (API 35); iOS from an iPhone sim
 Lake District, Bernese Oberland, Blue Mountains and the Cascades near Seattle. Paths come from
 OpenStreetMap and elevation from open elevation data. Summaries, difficulty and time estimates are
 computed by our own script, so nothing is scraped. Both apps ship the same file, and "near you" uses an S2 cell index
-over it. The schema is in [data/SCHEMA.md](data/SCHEMA.md), attribution in
+over it, a design credited to [jamra/s2db](https://github.com/jamra/s2db) (MIT, © 2026 Jacob Amrany).
+The index code in Switchback is our own. The schema is in [data/SCHEMA.md](data/SCHEMA.md), attribution in
 [data/ATTRIBUTION.md](data/ATTRIBUTION.md), and [tools/dataset](tools/dataset) rebuilds the file.
 
 ## Build

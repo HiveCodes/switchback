@@ -77,17 +77,18 @@ random points.
 
 **The `s2db-engine` crate is not a dependency.** After reading s2db's `README.md`, `CONTRACT.md` and
 `crates/engine`, we chose the open `s2` crate (Apache-2.0, the same one s2db uses) plus a small
-index of my own, because:
+index of our own, because:
 
-- s2db has no licence file, so its code can be neither copied nor assumed reusable; a pinned git
-  dependency was possible but unnecessary.
+- When this was built, s2db had no licence file, so its code could not be copied. It has since
+  been released under the MIT licence (Copyright (c) 2026 Jacob Amrany). Switchback still contains
+  no s2db code; anything reused from it later must keep that copyright notice with the copied code.
 - `s2db-engine` is a RocksDB store: it needs a C++ toolchain and libclang (`bindgen-runtime`) and
   builds for many minutes, which is a poor first experience for forkers. This dataset is a few
   thousand trails and fits in memory.
 - Its API is built around generic datasets, ingest and Arrow output; trails need exact
   "closest path point" semantics and a plain JSON API.
 
-If s2db gains a licence and a lighter build, swapping `SpatialIndex` for it is local to
+If a lighter s2db build becomes useful, swapping `SpatialIndex` for it is local to
 `src/index.rs`: the rest of the service only calls `within_rect` and `within_radius`.
 
 ## Tests and checks
